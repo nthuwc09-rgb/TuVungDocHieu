@@ -1,0 +1,2316 @@
+# TuVungDocHieu
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Từ Vựng Đọc Hiểu Tuần 1</title>
+    <style>
+        /* ================================================================
+           iOS WHITE/BLUE THEME — Clean · Premium · Modern
+           ================================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        :root {
+            --bg-primary: #f2f2f7;
+            --bg-secondary: #ffffff;
+            --surface: #ffffff;
+            --surface-glass: rgba(255, 255, 255, 0.6);
+            --primary: #007aff;
+            --primary-press: #0055cc;
+            --primary-soft: rgba(0, 122, 255, 0.08);
+            --primary-glow: rgba(0, 122, 255, 0.2);
+            --text-primary: #1c1c1e;
+            --text-secondary: #3a3a3c;
+            --text-tertiary: #8e8e93;
+            --border: #e5e5ea;
+            --shadow: rgba(0, 0, 0, 0.04);
+            --radius-card: 20px;
+            --radius-sm: 12px;
+            --font: -apple-system, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --transition-smooth: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-ios: 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        html, body {
+            height: 100%;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font);
+            font-size: 16px;
+            line-height: 1.5;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            overflow: hidden;
+            position: relative;
+        }
+        .status-bar {
+            height: 0;
+            padding-top: env(safe-area-inset-top, 0px);
+            flex-shrink: 0;
+        }
+
+        /* ===== HEADER ===== */
+        .app-header {
+            padding: 12px 20px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            background: rgba(242, 242, 247, 0.85);
+            backdrop-filter: blur(24px) saturate(1.4);
+            -webkit-backdrop-filter: blur(24px) saturate(1.4);
+            transition: background var(--transition-ios);
+            position: relative;
+            z-index: 10;
+            min-height: 52px;
+            border-bottom: 0.5px solid var(--border);
+        }
+        .app-header .back-btn {
+            font-size: 17px;
+            font-weight: 400;
+            color: var(--primary);
+            background: none;
+            border: none;
+            padding: 4px 0;
+            min-width: 60px;
+            text-align: left;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            font-family: var(--font);
+            letter-spacing: -0.2px;
+        }
+        .app-header .back-btn:active { opacity: 0.5; }
+        .app-header .back-btn.hidden { visibility: hidden; }
+        .app-header h1 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--text-primary);
+            flex: 1;
+            text-align: center;
+        }
+        .app-header .header-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .app-header .header-btn {
+            background: var(--surface);
+            border: 0.5px solid var(--border);
+            font-size: 16px;
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all var(--transition-ios);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 36px;
+            font-family: var(--font);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+        .app-header .header-btn:active { transform: scale(0.94); opacity: 0.7; background: var(--bg-primary); }
+        .app-header .header-btn.dark-toggle { display: none; }
+
+        /* ===== PAGE CONTAINER ===== */
+        .page-container {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 0 16px 16px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .page-container::-webkit-scrollbar { width: 3px; }
+        .page-container::-webkit-scrollbar-track { background: transparent; }
+        .page-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+
+        .page {
+            display: none;
+            animation: pageFadeIn 0.4s ease;
+            flex-direction: column;
+            flex: 1;
+        }
+        .page.active { display: flex; }
+        @keyframes pageFadeIn {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HOME ===== */
+        .home-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px 16px;
+            text-align: center;
+            flex: 0 0 auto;
+        }
+        .home-hero .icon { font-size: 52px; margin-bottom: 4px; }
+        .home-hero h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.8px;
+        }
+        .home-hero .sub { font-size: 15px; font-weight: 400; color: var(--text-tertiary); margin-top: 2px; }
+        .home-hero .desc { font-size: 13px; color: var(--text-tertiary); max-width: 380px; line-height: 1.5; margin-top: 4px; }
+
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            width: 100%;
+            max-width: 500px;
+            margin: 16px auto 0;
+            padding-bottom: 20px;
+        }
+        .unit-card {
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            padding: 18px 14px;
+            border: 0.5px solid var(--border);
+            box-shadow: 0 2px 12px var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-spring);
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        .unit-card:active { transform: scale(0.94); }
+        .unit-card:hover { border-color: var(--primary); box-shadow: 0 4px 20px var(--primary-glow); }
+        .unit-card .unit-num {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+        .unit-card .unit-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+        .unit-card .unit-count {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+        .unit-card .unit-glow {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin-top: 4px;
+            box-shadow: 0 0 12px var(--primary-glow);
+            animation: pulse-glow 2.5s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* ===== MODE SELECTION ===== */
+        .mode-select {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1;
+            padding: 30px 20px;
+        }
+        .mode-select .mode-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+        .mode-select .mode-sub { font-size: 14px; color: var(--text-tertiary); margin-bottom: 28px; }
+        .mode-select .mode-buttons { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 320px; }
+        .mode-select .mode-btn {
+            background: var(--surface);
+            border: 0.5px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: 20px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-spring);
+            color: var(--text-primary);
+            font-family: var(--font);
+            font-size: 17px;
+            font-weight: 600;
+            box-shadow: 0 2px 12px var(--shadow);
+            will-change: transform;
+        }
+        .mode-select .mode-btn:active { transform: scale(0.95); }
+        .mode-select .mode-btn .mode-icon { font-size: 28px; display: block; margin-bottom: 4px; }
+        .mode-select .mode-btn .mode-desc { font-size: 13px; font-weight: 400; color: var(--text-tertiary); margin-top: 2px; }
+        .mode-select .mode-btn:hover { border-color: var(--primary); box-shadow: 0 4px 20px var(--primary-glow); }
+        .mode-select .mode-btn.primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+        .mode-select .mode-btn.primary:active { background: var(--primary); transform: scale(0.95); }
+
+        /* ===== FLASHCARD ===== */
+        .fc-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 4px 0 10px; flex-shrink: 0;
+        }
+        .fc-header .fc-title { font-size: 17px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.3px; }
+        .fc-header .fc-count { font-size: 13px; color: var(--text-tertiary); font-weight: 500; }
+        .fc-settings-btn {
+            background: var(--surface);
+            border: 0.5px solid var(--border);
+            font-size: 18px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 30px;
+            transition: all var(--transition-ios);
+            font-family: var(--font);
+            height: 36px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+        .fc-settings-btn:active { transform: scale(0.92); opacity: 0.7; background: var(--bg-primary); }
+
+        .fc-container {
+            display: flex; flex-direction: column; align-items: center; padding: 6px 0 16px; flex: 1;
+            touch-action: pan-y;
+        }
+        .fc-wrapper {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 420px;
+            margin: 2px auto;
+            touch-action: pan-y;
+            position: relative;
+        }
+        .fc-card {
+            border-radius: var(--radius-card);
+            min-height: 380px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .fc-card.flipped { transform: rotateY(180deg); }
+        .fc-card .front,
+        .fc-card .back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px 26px;
+            overflow-y: auto;
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            box-shadow: 0 4px 24px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.8);
+            border: 0.5px solid var(--border);
+            transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            box-sizing: border-box;
+            will-change: transform, opacity;
+        }
+        .fc-card .front { transform: rotateY(0deg); z-index: 2; opacity: 1; }
+        .fc-card .back {
+            transform: rotateY(180deg);
+            z-index: 1;
+            opacity: 0;
+            text-align: left;
+            align-items: flex-start;
+            padding: 24px 20px 20px;
+            overflow-y: auto;
+        }
+        .fc-card.flipped .front { opacity: 0; pointer-events: none; }
+        .fc-card.flipped .back { opacity: 1; z-index: 3; }
+
+        .fc-card .word {
+            font-size: clamp(28px, 6.8vw, 36px);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.8px;
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+        .fc-card .pron {
+            font-size: 16px;
+            color: var(--text-tertiary);
+            margin: 2px 0 4px;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+        .fc-card .pos {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--primary);
+            padding: 3px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 6px;
+            box-shadow: 0 2px 12px var(--primary-glow);
+        }
+        .fc-card .meaning {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 2px 0;
+        }
+        .fc-card .back .meaning {
+            font-size: 19px;
+            margin-bottom: 4px;
+        }
+        .fc-card .back .detail-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-top: 10px;
+            margin-bottom: 4px;
+        }
+        .fc-card .back .detail-label:first-of-type { margin-top: 0; }
+
+        .fc-card .back .wordform-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin-top: 4px;
+            width: 100%;
+        }
+        .fc-card .back .wordform-item {
+            background: var(--bg-primary);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border: 0.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .fc-card .back .wordform-item .wf-word {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .fc-card .back .wordform-item .wf-pos {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 0 6px;
+            border-radius: 20px;
+        }
+        .fc-card .back .wordform-item .wf-meaning {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .fc-card .back .colloc-item {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 2px; width: 100%;
+        }
+        .fc-card .back .colloc-item .phrase {
+            background: var(--bg-primary);
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border: 0.5px solid var(--border);
+        }
+        .fc-card .back .colloc-item .see-more-btn {
+            background: none; border: none; font-size: 16px;
+            color: var(--primary); cursor: pointer; padding: 2px 4px;
+            font-family: var(--font); transition: opacity 0.15s; line-height: 1;
+        }
+        .fc-card .back .colloc-item .see-more-btn:active { opacity: 0.5; }
+        .fc-card .back .colloc-item .colloc-meaning {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-left: 2px;
+            display: none;
+            background: var(--bg-primary);
+            padding: 2px 12px;
+            border-radius: 30px;
+            border: 0.5px solid var(--primary);
+            border-left-width: 3px;
+        }
+        .fc-card .back .colloc-item .colloc-meaning.show { display: inline-block; }
+        .fc-card .back .syn-list,
+        .fc-card .back .ant-list {
+            display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 2px; width: 100%;
+        }
+        .fc-card .back .syn-list span,
+        .fc-card .back .ant-list span {
+            background: var(--bg-primary);
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border: 0.5px solid var(--border);
+        }
+        .fc-card .hint {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 12px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        .fc-card .audio-btn {
+            background: none; border: none;
+            font-size: 28px;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 50%;
+            transition: all 0.2s;
+            margin-top: 2px;
+            font-family: var(--font);
+        }
+        .fc-card .audio-btn:active { transform: scale(0.88); opacity: 0.6; }
+
+        /* Favorite button */
+        .fc-card .favorite-btn {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 5;
+            transition: transform 0.2s;
+            font-family: var(--font);
+            color: var(--text-tertiary);
+            opacity: 0.5;
+            padding: 4px;
+        }
+        .fc-card .favorite-btn:active { transform: scale(0.85); }
+        .fc-card .favorite-btn.active {
+            color: #ff9500;
+            opacity: 1;
+        }
+
+        .fc-nav {
+            display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 0 4px;
+            width: 100%; max-width: 420px; justify-content: center; flex-wrap: wrap;
+        }
+        .fc-nav .btn {
+            background: var(--surface);
+            border: 0.5px solid var(--border);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all var(--transition-ios);
+            font-family: var(--font);
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+            will-change: transform;
+        }
+        .fc-nav .btn:active { transform: scale(0.92); background: var(--bg-primary); }
+        .fc-nav .btn.primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 16px var(--primary-glow);
+        }
+        .fc-nav .btn.primary:active { background: var(--primary); transform: scale(0.92); }
+        .fc-nav .btn:disabled { opacity: 0.3; pointer-events: none; }
+        .fc-nav .counter {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            min-width: 56px;
+            text-align: center;
+        }
+        .fc-progress {
+            width: 100%; max-width: 420px; margin-top: 8px;
+        }
+        .fc-progress .bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .fc-progress .bar .fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 16px var(--primary-glow);
+        }
+        .fc-progress .label {
+            display: flex; justify-content: space-between;
+            font-size: 11px; color: var(--text-tertiary); margin-top: 3px;
+        }
+
+        .fc-swipe-indicator {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: var(--text-tertiary);
+            opacity: 0.12;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 5;
+        }
+        .fc-swipe-indicator.left { left: 10px; }
+        .fc-swipe-indicator.right { right: 10px; }
+        .fc-wrapper:active .fc-swipe-indicator { opacity: 0.3; }
+
+        /* ===== SETTINGS MODAL ===== */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 100;
+            padding: 0;
+            animation: modalFade 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        @keyframes modalFade { 0% { opacity: 0; } 100% { opacity: 1; } }
+        .modal-sheet {
+            background: var(--surface);
+            border-radius: var(--radius-card) var(--radius-card) 0 0;
+            padding: 20px 24px 34px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 -4px 40px rgba(0,0,0,0.08);
+            border-top: 0.5px solid var(--border);
+            animation: sheetSlideUp 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        @keyframes sheetSlideUp {
+            0% { transform: translateY(40px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .modal-sheet .modal-handle {
+            width: 36px; height: 4px; background: var(--border);
+            border-radius: 4px; margin: 0 auto 16px; flex-shrink: 0;
+        }
+        .modal-sheet .modal-title { font-size: 18px; font-weight: 700; color: var(--text-primary); text-align: center; margin-bottom: 18px; }
+        .modal-sheet .setting-group { margin-bottom: 16px; }
+        .modal-sheet .setting-group .setting-label { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+        .modal-sheet .setting-group .setting-desc { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; }
+        .modal-sheet .setting-group select,
+        .modal-sheet .setting-group input[type="range"] {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 0.5px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-family: var(--font);
+            outline: none;
+            transition: border 0.2s;
+        }
+        .modal-sheet .setting-group select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+        .modal-sheet .setting-group input[type="range"] { padding: 0; accent-color: var(--primary); background: transparent; }
+        .modal-sheet .setting-group .range-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+        .modal-sheet .modal-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+        .modal-sheet .modal-actions .btn {
+            padding: 10px 24px;
+            border-radius: var(--radius-sm);
+            border: 0.5px solid var(--border);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-ios);
+            font-family: var(--font);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+        }
+        .modal-sheet .modal-actions .btn:active { transform: scale(0.95); opacity: 0.7; }
+        .modal-sheet .modal-actions .btn.cancel { background: var(--bg-primary); color: var(--text-secondary); }
+        .modal-sheet .modal-actions .btn.confirm { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 2px 16px var(--primary-glow); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .app-header { padding: 10px 14px 6px; min-height: 44px; }
+            .app-header h1 { font-size: 17px; }
+            .page-container { padding: 0 12px 12px; }
+            .home-hero .icon { font-size: 44px; }
+            .home-hero h1 { font-size: 24px; }
+            .unit-grid { gap: 10px; }
+            .unit-card { padding: 14px 10px; }
+            .unit-card .unit-title { font-size: 14px; }
+            .fc-card { min-height: 340px; }
+            .fc-card .word { font-size: clamp(22px, 5.5vw, 28px); }
+            .fc-card .meaning { font-size: 18px; }
+            .fc-card .back .meaning { font-size: 17px; }
+            .fc-card .back .wordform-item { font-size: 12px; padding: 2px 10px; }
+            .fc-nav .btn { font-size: 12px; padding: 5px 10px; min-height: 32px; }
+            .modal-sheet { padding: 16px 16px 24px; }
+            .mode-select .mode-title { font-size: 20px; }
+            .mode-select .mode-btn { padding: 14px 20px; font-size: 15px; }
+        }
+        @media (min-width: 601px) {
+            .page-container { padding: 0 24px 24px; }
+            .app-header { padding: 16px 24px 10px; }
+        }
+        ::-webkit-scrollbar { width: 3px; height: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 200;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+            pointer-events: none;
+            font-family: var(--font);
+            white-space: nowrap;
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="status-bar"></div>
+        <header class="app-header" id="appHeader">
+            <button class="back-btn hidden" id="backBtn">← Quay lại</button>
+            <h1 id="pageTitle">📚 Từ Vựng Đọc Hiểu</h1>
+            <div class="header-actions">
+                <button class="header-btn" id="fcSettingsBtn">⚙️</button>
+            </div>
+        </header>
+        <div class="page-container" id="pageContainer">
+            <div class="page active" id="pageHome">
+                <div class="home-hero">
+                    <div class="icon">📖</div>
+                    <h1>Từ Vựng Đọc Hiểu</h1>
+                    <div class="sub">Tuần 1</div>
+                    <div class="desc">Chọn một Unit để bắt đầu hành trình chinh phục từ vựng.</div>
+                </div>
+                <div class="unit-grid" id="unitGrid"></div>
+            </div>
+            <div class="page" id="pageMode">
+                <div class="mode-select">
+                    <div class="mode-title" id="modeUnitTitle">Unit 1</div>
+                    <div class="mode-sub">Chọn chế độ học</div>
+                    <div class="mode-buttons">
+                        <button class="mode-btn" id="modeOrder">
+                            <span class="mode-icon">📖</span>Theo thứ tự
+                            <div class="mode-desc">Học lần lượt từ đầu đến cuối</div>
+                        </button>
+                        <button class="mode-btn primary" id="modeRandom">
+                            <span class="mode-icon">🎲</span>Ngẫu nhiên
+                            <div class="mode-desc">Học với thứ tự ngẫu nhiên, không trùng lặp</div>
+                        </button>
+                        <button class="mode-btn" id="modeFavorite" style="border-color: #ff9500;">
+                            <span class="mode-icon">⭐</span>Từ yêu thích
+                            <div class="mode-desc">Chỉ học những từ đã đánh dấu yêu thích</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="page" id="pageFlashcard">
+                <div class="fc-header">
+                    <span class="fc-title" id="fcUnitTitle">Unit 1</span>
+                    <div style="display:flex;align-items:center;gap:4px;">
+                        <span class="fc-count" id="fcCount">0 / 0</span>
+                    </div>
+                </div>
+                <div class="fc-container" id="fcContainer"></div>
+            </div>
+        </div>
+        <div class="modal-overlay" id="settingsModal">
+            <div class="modal-sheet">
+                <div class="modal-handle"></div>
+                <div class="modal-title">⚙️ Cài đặt</div>
+                <div class="setting-group">
+                    <div class="setting-label">Giọng đọc</div>
+                    <div class="setting-desc">Chọn giọng đọc tiếng Anh</div>
+                    <select id="voiceSelect"></select>
+                </div>
+                <div class="setting-group">
+                    <div class="setting-label">Tốc độ đọc</div>
+                    <div class="setting-desc">Điều chỉnh tốc độ phát âm</div>
+                    <input type="range" id="speedRange" min="0.5" max="1.8" step="0.05" value="0.95">
+                    <div class="range-labels"><span>Chậm</span><span id="speedLabel">0.95x</span><span>Nhanh</span></div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn cancel" id="settingsCancel">Đóng</button>
+                </div>
+            </div>
+        </div>
+        <!-- Toast -->
+        <div class="toast" id="toast"></div>
+    </div>
+    <script>
+        // ================================================================
+        //  DATA — 4 UNIT + UNIT 5 MIX 50 (không trùng lặp)
+        //  ĐÃ BỔ SUNG wordform (otherForms) cho tất cả các từ có trong PDF
+        // ================================================================
+
+        // --- UNIT 1: The World of Work (28 từ) ---
+        const unit1Words = [
+            { word: "employee", phonetic: "/ĭm'pləɪ.iː/", pos: "n", meaning: "người lao động", otherForms: [
+                    { word: "employ", pos: "v", meaning: "thuê làm/tuyển dụng" },
+                    { word: "employer", pos: "n", meaning: "người sử dụng lao động" },
+                    { word: "employment", pos: "n", meaning: "việc làm/sự thuê mướn" }
+                ], collocations: [{ phrase: "hire an employee", meaning: "thuê một nhân viên" },
+                    { phrase: "former employee", meaning: "cựu nhân viên" }
+                ], synonyms: ["worker", "staff member"], antonyms: ["employer"] },
+            { word: "recruit", phonetic: "/ri'kruːt/", pos: "v", meaning: "tuyển dụng/chiêu mộ", otherForms: [
+                    { word: "recruitment", pos: "n", meaning: "sự tuyển dụng/sự chiêu mộ" }
+                ], collocations: [{ phrase: "recruit new staff", meaning: "tuyển nhân viên mới" },
+                    { phrase: "actively recruit", meaning: "tích cực tuyển dụng" }
+                ], synonyms: ["hire", "enlist"], antonyms: ["dismiss"] },
+            { word: "dismiss", phonetic: "/dɪs'ɪmɪs/", pos: "v", meaning: "sa thải/cách chức/giải tán", otherForms: [
+                    { word: "dismissal", pos: "n", meaning: "sự sa thải/sự cách chức" }
+                ], collocations: [{ phrase: "dismiss sb from sth", meaning: "sa thải ai khỏi vị trí nào" },
+                    { phrase: "dismiss an employee", meaning: "sa thải một nhân viên" }
+                ], synonyms: ["fire", "terminate"], antonyms: ["hire", "recruit"] },
+            { word: "condition", phonetic: "/kən'dɪʃən/", pos: "n", meaning: "điều kiện/hoàn cảnh", otherForms: [
+                    { word: "conditional", pos: "adj", meaning: "có điều kiện" }
+                ], collocations: [{ phrase: "working conditions", meaning: "các điều kiện làm việc" },
+                    { phrase: "in good condition", meaning: "trong điều kiện tốt" }
+                ], synonyms: ["term", "circumstance"], antonyms: [] },
+            { word: "experience", phonetic: "/ɪk'spɪə.ri.əns/", pos: "n/v", meaning: "kinh nghiệm/trải nghiệm",
+                otherForms: [{ word: "experienced", pos: "adj", meaning: "có kinh nghiệm/thâm niên" }],
+                collocations: [{ phrase: "gain experience", meaning: "tích lũy kinh nghiệm" },
+                    { phrase: "experience in sth", meaning: "kinh nghiệm trong lĩnh vực gì" }
+                ], synonyms: ["expertise", "practice"], antonyms: ["inexperience"] },
+            { word: "promote", phonetic: "/prə'məʊt/", pos: "v", meaning: "thăng chức/đề bạt", otherForms: [
+                    { word: "promotion", pos: "n", meaning: "sự thăng chức/quảng bá" }
+                ], collocations: [{ phrase: "promote sb to sth", meaning: "thăng chức ai lên vị trí gì" },
+                    { phrase: "actively promote", meaning: "thúc đẩy một cách tích cực" }
+                ], synonyms: ["advance", "elevate"], antonyms: ["demote"] },
+            { word: "resign", phonetic: "/ri'zain/", pos: "v", meaning: "từ chức/xin thôi việc", otherForms: [
+                    { word: "resignation", pos: "n", meaning: "sự từ chức/đơn thôi việc" }
+                ], collocations: [{ phrase: "resign from sth", meaning: "từ chức khỏi vị trí nào" },
+                    { phrase: "resign as sth", meaning: "từ chức với tư cách là vị trí gì" }
+                ], synonyms: ["quit", "step down"], antonyms: ["stay", "remain"] },
+            { word: "develop", phonetic: "/dɪ'vel.əp/", pos: "v", meaning: "phát triển/mở rộng", otherForms: [
+                    { word: "development", pos: "n", meaning: "sự phát triển/sự mở rộng" },
+                    { word: "developer", pos: "n", meaning: "nhà phát triển/lập trình" }
+                ], collocations: [{ phrase: "develop skills", meaning: "phát triển các kỹ năng" },
+                    { phrase: "develop a plan", meaning: "phát triển một kế hoạch" }
+                ], synonyms: ["advance", "evolve"], antonyms: ["regress"] },
+            { word: "responsible", phonetic: "/rī'spon.sə.bəl/", pos: "adj", meaning: "chịu trách nhiệm", otherForms: [
+                    { word: "responsibility", pos: "n", meaning: "trách nhiệm/nghĩa vụ" }
+                ], collocations: [{ phrase: "be responsible for sth", meaning: "chịu trách nhiệm cho cái gì" },
+                    { phrase: "personally responsible", meaning: "chịu trách nhiệm cá nhân" }
+                ], synonyms: ["accountable", "liable"], antonyms: ["irresponsible"] },
+            { word: "training", phonetic: "/'trei.nɪŋ/", pos: "n", meaning: "sự đào tạo/sự huấn luyện", otherForms: [
+                    { word: "train", pos: "v", meaning: "đào tạo/huấn luyện" },
+                    { word: "trainer", pos: "n", meaning: "người huấn luyện/đào tạo" },
+                    { word: "trainee", pos: "n", meaning: "thực tập sinh" }
+                ], collocations: [{ phrase: "provide training for sb", meaning: "cung cấp đào tạo cho ai" },
+                    { phrase: "undergo training", meaning: "trải qua sự đào tạo" }
+                ], synonyms: ["instruction", "coaching"], antonyms: [] },
+            { word: "efficient", phonetic: "/ī'fɪʃnɪ/", pos: "adj", meaning: "có hiệu suất cao", otherForms: [
+                    { word: "efficiency", pos: "n", meaning: "hiệu suất/năng suất" },
+                    { word: "efficiently", pos: "adv", meaning: "một cách hiệu quả" }
+                ], collocations: [{ phrase: "highly efficient", meaning: "có hiệu suất rất cao" },
+                    { phrase: "efficient use of sth", meaning: "sự sử dụng hiệu quả cái gì" }
+                ], synonyms: ["productive", "effective"], antonyms: ["inefficient"] },
+            { word: "professional", phonetic: "/prə'fej.ən.əl/", pos: "adj", meaning: "chuyên nghiệp", otherForms: [
+                    { word: "professionalism", pos: "n", meaning: "sự chuyên nghiệp" },
+                    { word: "professionally", pos: "adv", meaning: "một cách chuyên nghiệp" }
+                ], collocations: [{ phrase: "professional advice", meaning: "lời khuyên chuyên môn" },
+                    { phrase: "highly professional", meaning: "rất chuyên nghiệp" }
+                ], synonyms: ["expert", "skilled"], antonyms: ["amateur"] },
+            { word: "description", phonetic: "/dɪs'krɪp.ʃən/", pos: "n", meaning: "sự miêu tả", otherForms: [
+                    { word: "describe", pos: "v", meaning: "miêu tả/mô tả/diễn tả" },
+                    { word: "descriptive", pos: "adj", meaning: "có tính miêu tả" }
+                ], collocations: [{ phrase: "job description", meaning: "bản mô tả công việc" },
+                    { phrase: "give a description of sth", meaning: "đưa ra sự miêu tả" }
+                ], synonyms: ["account", "depiction"], antonyms: [] },
+            { word: "motivate", phonetic: "/'məʊ.tɪ.veɪt/", pos: "v", meaning: "thúc đẩy/tạo động lực", otherForms: [
+                    { word: "motivation", pos: "n", meaning: "sự thúc đẩy/động lực" },
+                    { word: "motivational", pos: "adj", meaning: "mang tính thúc đẩy" }
+                ], collocations: [{ phrase: "motivate sb to do sth", meaning: "thúc đẩy ai làm gì" },
+                    { phrase: "highly motivate", meaning: "tạo động lực lớn" }
+                ], synonyms: ["inspire", "encourage"], antonyms: ["discourage"] },
+            { word: "balance", phonetic: "/'bæl.əns/", pos: "n/v", meaning: "sự cân bằng", otherForms: [
+                    { word: "balanced", pos: "adj", meaning: "cân bằng/điều độ" }
+                ], collocations: [{ phrase: "keep a balance", meaning: "giữ sự cân bằng" },
+                    { phrase: "strike a balance between A and B", meaning: "đạt sự cân bằng" }
+                ], synonyms: ["equilibrium", "stability"], antonyms: ["imbalance"] },
+            { word: "impression", phonetic: "/ɪm'preʃ/", pos: "n", meaning: "ấn tượng/cảm giác", otherForms: [
+                    { word: "impress", pos: "v", meaning: "gây ấn tượng" },
+                    { word: "impressive", pos: "adj", meaning: "gây ấn tượng mạnh" }
+                ], collocations: [{ phrase: "make an impression on sb", meaning: "tạo ấn tượng với ai" },
+                    { phrase: "first impression", meaning: "ấn tượng đầu tiên" }
+                ], synonyms: ["impact", "effect"], antonyms: [] },
+            { word: "demonstrate", phonetic: "/'dem.ən.streɪt/", pos: "v", meaning: "chứng minh/giải thích",
+                otherForms: [{ word: "demonstration", pos: "n", meaning: "sự chứng minh/biểu tình" }],
+                collocations: [{ phrase: "demonstrate sth to sb", meaning: "chứng minh cái gì cho ai" },
+                    { phrase: "clearly demonstrate", meaning: "chứng minh rõ ràng" }
+                ], synonyms: ["show", "exhibit"], antonyms: ["conceal"] },
+            { word: "prospect", phonetic: "/'prɒs.pekt/", pos: "n", meaning: "triển vọng", otherForms: [
+                    { word: "prospective", pos: "adj", meaning: "thuộc tương lai/tiềm năng" }
+                ], collocations: [{ phrase: "prospect of sth", meaning: "triển vọng của cái gì" },
+                    { phrase: "career prospects", meaning: "các triển vọng nghề nghiệp" }
+                ], synonyms: ["outlook", "potential"], antonyms: [] },
+            { word: "follow", phonetic: "/'fɔləʊ/", pos: "v", meaning: "theo dõi/tuân theo", otherForms: [
+                    { word: "follower", pos: "n", meaning: "người theo dõi/môn đệ" },
+                    { word: "following", pos: "adj", meaning: "sau đây/tiếp theo" }
+                ], collocations: [{ phrase: "follow instructions", meaning: "làm theo các hướng dẫn" },
+                    { phrase: "follow a rule", meaning: "tuân theo một quy tắc" }
+                ], synonyms: ["obey", "comply"], antonyms: ["ignore"] },
+            { word: "dependable", phonetic: "/rɪ'laɪ.ə.bəl/", pos: "adj", meaning: "đáng tin cậy", otherForms: [
+                    { word: "dependability", pos: "n", meaning: "tính đáng tin cậy" },
+                    { word: "depend", pos: "v", meaning: "phụ thuộc/tùy thuộc vào" }
+                ], collocations: [{ phrase: "highly dependable", meaning: "rất đáng tin cậy" },
+                    { phrase: "dependable source", meaning: "nguồn đáng tin cậy" }
+                ], synonyms: ["reliable", "trustworthy"], antonyms: ["undependable"] },
+            { word: "valuable", phonetic: "/'væl.jə.bəl/", pos: "adj", meaning: "có giá trị/quý giá", otherForms: [
+                    { word: "value", pos: "n/v", meaning: "giá trị/định giá/coi trọng" },
+                    { word: "valuation", pos: "n", meaning: "sự định giá/sự đánh giá" }
+                ], collocations: [{ phrase: "valuable experience", meaning: "trải nghiệm quý báu" },
+                    { phrase: "prove valuable to sb", meaning: "tỏ ra có giá trị với ai" }
+                ], synonyms: ["precious", "worthwhile"], antonyms: ["worthless"] },
+            { word: "flexible", phonetic: "/'fleksə.bəl/", pos: "adj", meaning: "linh hoạt/dẻo dai", otherForms: [
+                    { word: "flexibility", pos: "n", meaning: "tính linh hoạt/sự dẻo dai" }
+                ], collocations: [{ phrase: "flexible working hours", meaning: "giờ làm việc linh hoạt" },
+                    { phrase: "highly flexible", meaning: "rất linh hoạt" }
+                ], synonyms: ["adaptable", "versatile"], antonyms: ["inflexible"] },
+            { word: "adaptable", phonetic: "/ə'dæpt.ə.bəl/", pos: "adj", meaning: "có khả năng thích nghi", otherForms: [
+                    { word: "adapt", pos: "v", meaning: "thích nghi/chuyển thể" },
+                    { word: "adaptability", pos: "n", meaning: "khả năng thích nghi" }
+                ], collocations: [{ phrase: "highly adaptable", meaning: "có khả năng thích nghi cao" },
+                    { phrase: "adaptable to sth", meaning: "có thể thích nghi với cái gì" }
+                ], synonyms: ["flexible", "versatile"], antonyms: ["inflexible"] },
+            { word: "punctual", phonetic: "/'pʌŋk.tju.əl/", pos: "adj", meaning: "đúng giờ", otherForms: [
+                    { word: "punctuality", pos: "n", meaning: "sự đúng giờ/tính đúng giờ" }
+                ], collocations: [{ phrase: "be punctual for sth", meaning: "đúng giờ cho việc gì" },
+                    { phrase: "always punctual", meaning: "luôn luôn đúng giờ" }
+                ], synonyms: ["prompt", "on time"], antonyms: ["late", "tardy"] },
+            { word: "temporary", phonetic: "/'tem.pər.ər.i/", pos: "adj", meaning: "tạm thời/nhất thời", otherForms: [
+                    { word: "temporarily", pos: "adv", meaning: "một cách nhất thời" }
+                ], collocations: [{ phrase: "temporary job", meaning: "công việc tạm thời" },
+                    { phrase: "temporary solution", meaning: "giải pháp tạm thời" }
+                ], synonyms: ["provisional", "short-term"], antonyms: ["permanent"] },
+            { word: "expand", phonetic: "/ɪk'spænd/", pos: "v", meaning: "mở rộng/phát triển", otherForms: [
+                    { word: "expansion", pos: "n", meaning: "sự mở rộng/bành trướng" },
+                    { word: "expansive", pos: "adj", meaning: "rộng rãi/bao quát/cởi mở" }
+                ], collocations: [{ phrase: "expand a business", meaning: "mở rộng một doanh nghiệp" },
+                    { phrase: "rapidly expand", meaning: "mở rộng một cách nhanh chóng" }
+                ], synonyms: ["enlarge", "extend"], antonyms: ["shrink"] },
+            { word: "hire", phonetic: "/ˈhaɪər/", pos: "v", meaning: "thuê/mướn", otherForms: [], collocations: [
+                    { phrase: "hire sb to do sth", meaning: "thuê ai làm việc gì" },
+                    { phrase: "hire a car", meaning: "thuê một chiếc xe ô tô" }
+                ], synonyms: ["employ", "engage"], antonyms: ["fire"] },
+            { word: "update", phonetic: "/əˈpˈdeɪt/", pos: "v", meaning: "cập nhật", otherForms: [], collocations: [
+                    { phrase: "update sth with sth", meaning: "cập nhật cái gì bằng cái gì" },
+                    { phrase: "regularly update", meaning: "cập nhật một cách thường xuyên" }
+                ], synonyms: ["refresh", "revise"], antonyms: ["outdate"] }
+        ];
+
+        // --- UNIT 2: Artificial Intelligence (35 từ) ---
+        const unit2Words = [
+            { word: "development", phonetic: "/di'vel.əp.mənt/", pos: "n", meaning: "sự phát triển/sự mở rộng",
+                otherForms: [
+                    { word: "develop", pos: "v", meaning: "phát triển/mở rộng" },
+                    { word: "developer", pos: "n", meaning: "nhà phát triển/lập trình" }
+                ], collocations: [{ phrase: "development of sth", meaning: "sự phát triển của cái gì" },
+                    { phrase: "encourage development", meaning: "khuyến khích sự phát triển" }
+                ], synonyms: ["progress", "growth"], antonyms: ["decline"] },
+            { word: "unreliable", phonetic: "/ˌʌn.rɪˈlaʊə.bəl/", pos: "adj", meaning: "không đáng tin cậy", otherForms: [
+                    { word: "rely", pos: "v", meaning: "dựa dẫm/tin cậy vào" },
+                    { word: "reliable", pos: "adj", meaning: "đáng tin cậy/chắc chắn" },
+                    { word: "unreliably", pos: "adv", meaning: "một cách không đáng tin" }
+                ], collocations: [{ phrase: "prove unreliable", meaning: "tỏ ra không đáng tin cậy" },
+                    { phrase: "highly unreliable", meaning: "rất không đáng tin cậy" }
+                ], synonyms: ["undependable", "untrustworthy"], antonyms: ["reliable"] },
+            { word: "prompt", phonetic: "/prɒmpt/", pos: "adj/v", meaning: "nhanh chóng/ngay lập tức", otherForms: [
+                    { word: "promptly", pos: "adv", meaning: "một cách nhanh chóng" },
+                    { word: "promptness", pos: "n", meaning: "sự nhanh chóng/kịp thời" }
+                ], collocations: [{ phrase: "prompt sb to do sth", meaning: "thúc giục ai làm gì" },
+                    { phrase: "prompt action", meaning: "hành động nhanh chóng" }
+                ], synonyms: ["quick", "immediate"], antonyms: ["slow"] },
+            { word: "straightforward", phonetic: "/streɪtˈfɔːwəd/", pos: "adj", meaning: "dễ hiểu/thẳng thắn",
+                otherForms: [{ word: "straightforwardly", pos: "adv", meaning: "một cách thẳng thắn" }],
+                collocations: [{ phrase: "straightforward process", meaning: "quy trình đơn giản" },
+                    { phrase: "reasonably straightforward", meaning: "khá đơn giản" }
+                ], synonyms: ["simple", "easy"], antonyms: ["complicated"] },
+            { word: "connectivity", phonetic: "/ˌkɒn.ekˈtɪv.ə.ti/", pos: "n", meaning: "khả năng kết nối", otherForms: [
+                    { word: "connect", pos: "v", meaning: "kết nối/liên kết" },
+                    { word: "connection", pos: "n", meaning: "sự kết nối/mối quan hệ" }
+                ], collocations: [{ phrase: "improve connectivity", meaning: "cải thiện khả năng kết nối" },
+                    { phrase: "internet connectivity", meaning: "kết nối mạng internet" }
+                ], synonyms: ["connection", "network"], antonyms: [] },
+            { word: "automation", phonetic: "/ˌɔː.tə'meɪ.ʃən/", pos: "n", meaning: "sự tự động hóa", otherForms: [
+                    { word: "automate", pos: "v", meaning: "tự động hóa" },
+                    { word: "automatic", pos: "adj", meaning: "tự động/vô ý thức" },
+                    { word: "automatically", pos: "adv", meaning: "một cách tự động" }
+                ], collocations: [{ phrase: "increase automation", meaning: "tăng cường sự tự động hóa" },
+                    { phrase: "factory automation", meaning: "tự động hóa nhà máy" }
+                ], synonyms: ["robotization", "mechanization"], antonyms: ["manualization"] },
+            { word: "recognition", phonetic: "/ˌrek.əɡˈnɪʃ.ən/", pos: "n", meaning: "sự công nhận/thừa nhận", otherForms: [
+                    { word: "recognize", pos: "v", meaning: "công nhận/thừa nhận" },
+                    { word: "recognizable", pos: "adj", meaning: "dễ nhận biết" }
+                ], collocations: [{ phrase: "recognition of sth", meaning: "sự thừa nhận cái gì" },
+                    { phrase: "gain recognition", meaning: "đạt được sự công nhận" }
+                ], synonyms: ["acknowledgment", "acceptance"], antonyms: ["denial"] },
+            { word: "impair", phonetic: "/ɪmˈpeər/", pos: "v", meaning: "làm suy yếu/làm hư hỏng", otherForms: [
+                    { word: "impairment", pos: "n", meaning: "sự suy yếu/sự hư hỏng" }
+                ], collocations: [{ phrase: "impair the ability to do sth", meaning: "giảm khả năng làm gì" },
+                    { phrase: "seriously impair", meaning: "làm suy yếu nghiêm trọng" }
+                ], synonyms: ["damage", "weaken"], antonyms: ["improve"] },
+            { word: "overwhelm", phonetic: "/ˌəʊ.vəˈwelm/", pos: "v", meaning: "tràn ngập/áp đảo", otherForms: [
+                    { word: "overwhelming", pos: "adj", meaning: "áp đảo/choáng ngợp" },
+                    { word: "overwhelmingly", pos: "adv", meaning: "một cách áp đảo" }
+                ], collocations: [{ phrase: "overwhelm sb with sth", meaning: "làm ai ngợp với cái gì" },
+                    { phrase: "completely overwhelm", meaning: "áp đảo hoàn toàn" }
+                ], synonyms: ["overpower", "swamp"], antonyms: [] },
+            { word: "satisfaction", phonetic: "/ˌsæt.ɪsˈfæk.ʃən/", pos: "n", meaning: "sự thỏa mãn/sự hài lòng",
+                otherForms: [
+                    { word: "satisfy", pos: "v", meaning: "làm thỏa mãn/đáp ứng" },
+                    { word: "satisfactory", pos: "adj", meaning: "thỏa đáng/vừa ý" },
+                    { word: "satisfied", pos: "adj", meaning: "hài lòng/thỏa mãn" }
+                ], collocations: [{ phrase: "satisfaction with sth", meaning: "sự hài lòng với cái gì" },
+                    { phrase: "guarantee satisfaction", meaning: "đảm bảo sự hài lòng" }
+                ], synonyms: ["contentment", "fulfillment"], antonyms: ["dissatisfaction"] },
+            { word: "indolent", phonetic: "/ˈɪn.dəl.ənt/", pos: "adj", meaning: "lười biếng/biếng nhác", otherForms: [
+                    { word: "indolence", pos: "n", meaning: "sự lười biếng/lười nhác" }
+                ], collocations: [{ phrase: "prove indolent", meaning: "tỏ ra lười biếng" },
+                    { phrase: "indolent lifestyle", meaning: "lối sống lười biếng" }
+                ], synonyms: ["lazy", "idle"], antonyms: ["industrious"] },
+            { word: "multinational", phonetic: "/ˌmʌl.tiˈnæʃ.ən.əl/", pos: "adj", meaning: "đa quốc gia", otherForms: [],
+                collocations: [{ phrase: "multinational company", meaning: "công ty đa quốc gia" },
+                    { phrase: "multinational corporation", meaning: "tập đoàn đa quốc gia" }
+                ], synonyms: ["international", "global"], antonyms: ["domestic"] },
+            { word: "mediocre", phonetic: "/ˌmiː.diˈəʊ.kər/", pos: "adj", meaning: "tầm thường/trung bình", otherForms: [
+                    { word: "mediocrity", pos: "n", meaning: "sự tầm thường/trung bình" }
+                ], collocations: [{ phrase: "mediocre performance", meaning: "màn trình diễn tầm thường" },
+                    { phrase: "mediocre results", meaning: "kết quả tầm thường" }
+                ], synonyms: ["average", "ordinary"], antonyms: ["exceptional"] },
+            { word: "promote", phonetic: "/ˌprəˈməʊt/", pos: "v", meaning: "thăng chức/đề bạt", otherForms: [
+                    { word: "promotion", pos: "n", meaning: "sự thăng chức/quảng bá" }
+                ], collocations: [{ phrase: "promote sb to sth", meaning: "thăng chức ai lên vị trí gì" },
+                    { phrase: "actively promote", meaning: "thúc đẩy một cách tích cực" }
+                ], synonyms: ["advance", "elevate"], antonyms: ["demote"] },
+            { word: "violation", phonetic: "/ˌvɑː.əˈleɪ.ʃən/", pos: "n", meaning: "sự vi phạm/sự xúc phạm", otherForms: [
+                    { word: "violate", pos: "v", meaning: "vi phạm/xâm phạm" }
+                ], collocations: [{ phrase: "violation of sth", meaning: "sự vi phạm cái gì" },
+                    { phrase: "commit a violation", meaning: "phạm một sự vi phạm" }
+                ], synonyms: ["infringement", "breach"], antonyms: ["compliance"] },
+            { word: "performance", phonetic: "/ˌpəˈfɔː.məns/", pos: "n", meaning: "hiệu suất/kết quả", otherForms: [
+                    { word: "perform", pos: "v", meaning: "thực hiện/biểu diễn" },
+                    { word: "performer", pos: "n", meaning: "người thực hiện" }
+                ], collocations: [{ phrase: "improve performance", meaning: "cải thiện hiệu suất" },
+                    { phrase: "excellent performance", meaning: "hiệu suất tuyệt vời" }
+                ], synonyms: ["execution", "achievement"], antonyms: [] },
+            { word: "advanced", phonetic: "/ˌədˈvɑːnst/", pos: "adj", meaning: "tiên tiến/nâng cao/cấp cao", otherForms: [
+                    { word: "advance", pos: "v/n", meaning: "tiến lên/phát triển/sự tiến bộ" }
+                ], collocations: [{ phrase: "advanced technology", meaning: "công nghệ tiên tiến" },
+                    { phrase: "highly advanced", meaning: "rất tiên tiến" }
+                ], synonyms: ["progressive", "modern"], antonyms: ["primitive"] },
+            { word: "algorithm", phonetic: "/ˈæl.ɡə.rɪ.ðəm/", pos: "n", meaning: "thuật toán", otherForms: [],
+                collocations: [{ phrase: "use an algorithm", meaning: "sử dụng một thuật toán" },
+                    { phrase: "complex algorithm", meaning: "thuật toán phức tạp" }
+                ], synonyms: ["procedure", "process"], antonyms: [] },
+            { word: "forbid", phonetic: "/ˌfɔˈbɪd/", pos: "v", meaning: "cấm/ngăn cấm", otherForms: [
+                    { word: "forbidden", pos: "adj", meaning: "bị cấm/điều cấm kỵ" }
+                ], collocations: [{ phrase: "forbid sb to do sth", meaning: "cấm ai làm gì" },
+                    { phrase: "strictly forbid", meaning: "nghiêm cấm" }
+                ], synonyms: ["prohibit", "ban"], antonyms: ["allow"] },
+            { word: "obsolete", phonetic: "/ˌɒb.səˈliːt/", pos: "adj", meaning: "cổ xưa/lỗi thời/quá hạn", otherForms: [],
+                collocations: [{ phrase: "become obsolete", meaning: "trở nên lỗi thời" },
+                    { phrase: "render sth obsolete", meaning: "làm cho cái gì lỗi thời" }
+                ], synonyms: ["outdated", "antiquated"], antonyms: ["modern"] },
+            { word: "challenging", phonetic: "/ˈtʃæl.ɪn.dʒɪŋ/", pos: "adj", meaning: "mang tính thử thách", otherForms: [
+                    { word: "challenge", pos: "n/v", meaning: "sự thách thức/thử thách" }
+                ], collocations: [{ phrase: "prove challenging to sb", meaning: "tỏ ra thử thách với ai" },
+                    { phrase: "highly challenging", meaning: "rất thử thách" }
+                ], synonyms: ["difficult", "demanding"], antonyms: ["easy"] },
+            { word: "hidden", phonetic: "/ˈhɪd.ən/", pos: "adj", meaning: "bí ẩn/bí mật/tiềm ẩn", otherForms: [
+                    { word: "hide", pos: "v", meaning: "trốn/giấu/ẩn nấp" }
+                ], collocations: [{ phrase: "hidden cost", meaning: "chi phí ẩn" },
+                    { phrase: "hidden talent", meaning: "tài năng tiềm ẩn" }
+                ], synonyms: ["concealed", "covert"], antonyms: ["visible"] },
+            { word: "turn down", phonetic: "/tɜːn daʊn/", pos: "phr v", meaning: "1. từ chối 2. vặn nhỏ âm lượng",
+                otherForms: [], collocations: [{ phrase: "turn down an offer", meaning: "từ chối một lời đề nghị" },
+                    { phrase: "turn down the volume", meaning: "vặn nhỏ âm lượng" }
+                ], synonyms: ["reject", "decline"], antonyms: ["accept"] },
+            { word: "tight", phonetic: "/taɪt/", pos: "adj", meaning: "chặt/kín/nghiêm ngặt", otherForms: [
+                    { word: "tightly", pos: "adv", meaning: "một cách chặt chẽ" },
+                    { word: "tighten", pos: "v", meaning: "thắt chặt/siết chặt" }
+                ], collocations: [{ phrase: "tight schedule", meaning: "lịch trình dày đặc" },
+                    { phrase: "tight budget", meaning: "ngân sách eo hẹp" }
+                ], synonyms: ["firm", "strict"], antonyms: ["loose"] },
+            { word: "tangible", phonetic: "/ˈtæn.dʒə.bəl/", pos: "adj", meaning: "hữu hình/rõ ràng", otherForms: [
+                    { word: "tangibly", pos: "adv", meaning: "một cách hữu hình/rõ ràng" }
+                ], collocations: [{ phrase: "tangible benefits", meaning: "lợi ích rõ ràng" },
+                    { phrase: "tangible evidence", meaning: "bằng chứng rõ ràng" }
+                ], synonyms: ["concrete", "real"], antonyms: ["intangible"] },
+            { word: "exercise", phonetic: "/ˈek.sə.saɪz/", pos: "v", meaning: "1. sử dụng/áp dụng 2. tập thể dục",
+                otherForms: [], collocations: [{ phrase: "exercise control over sth", meaning: "áp đặt kiểm soát lên cái gì" },
+                    { phrase: "exercise caution", meaning: "cẩn trọng" }
+                ], synonyms: ["apply", "employ"], antonyms: [] },
+            { word: "competence", phonetic: "/ˈkɒm.pɪ.təns/", pos: "n", meaning: "năng lực/khả năng", otherForms: [
+                    { word: "competent", pos: "adj", meaning: "có năng lực/thành thạo" },
+                    { word: "competently", pos: "adv", meaning: "một cách thành thạo" }
+                ], collocations: [{ phrase: "competence in sth", meaning: "năng lực trong cái gì" },
+                    { phrase: "demonstrate competence", meaning: "thể hiện năng lực" }
+                ], synonyms: ["ability", "skill"], antonyms: ["incompetence"] },
+            { word: "steer", phonetic: "/stɪər/", pos: "v", meaning: "chèo lái/lái xe/hướng tới", otherForms: [],
+                collocations: [{ phrase: "steer sth toward sth", meaning: "chèo lái cái gì hướng tới cái gì" },
+                    { phrase: "steer a car", meaning: "lái một chiếc xe ô tô" }
+                ], synonyms: ["guide", "direct"], antonyms: [] }
+        ];
+
+        // --- UNIT 3: The World of Mass Media (35 từ) ---
+        const unit3Words = [
+            { word: "bias", phonetic: "/ˈbaɪ.əs/", pos: "n/v", meaning: "sự thiên vị/thành kiến", otherForms: [],
+                collocations: [{ phrase: "bias against sb/sth", meaning: "thành kiến chống lại ai/cái gì" },
+                    { phrase: "show a bias", meaning: "thể hiện sự thiên vị" }
+                ], synonyms: ["prejudice", "partiality"], antonyms: ["impartiality"] },
+            { word: "afford", phonetic: "/əˈfɔːd/", pos: "v", meaning: "có đủ khả năng/có đủ tiền", otherForms: [],
+                collocations: [{ phrase: "afford to do sth", meaning: "có đủ khả năng làm gì" },
+                    { phrase: "can afford sth", meaning: "có thể chi trả cái gì" }
+                ], synonyms: ["manage", "spare"], antonyms: [] },
+            { word: "platform", phonetic: "/ˈplæt.fɔːm/", pos: "n", meaning: "nền tảng/hệ điều hành/sân ga",
+                otherForms: [], collocations: [{ phrase: "online platform", meaning: "nền tảng trực tuyến" },
+                    { phrase: "provide a platform", meaning: "cung cấp một nền tảng" }
+                ], synonyms: ["stage", "forum"], antonyms: [] },
+            { word: "reliable", phonetic: "/rɪˈlaɪ.ə.bəl/", pos: "adj", meaning: "đáng tin cậy", otherForms: [
+                    { word: "rely", pos: "v", meaning: "dựa dẫm/tin cậy vào" },
+                    { word: "reliably", pos: "adv", meaning: "một cách đáng tin cậy" }
+                ], collocations: [{ phrase: "prove reliable", meaning: "tỏ ra đáng tin cậy" },
+                    { phrase: "highly reliable", meaning: "rất đáng tin cậy" }
+                ], synonyms: ["dependable", "trustworthy"], antonyms: ["unreliable"] },
+            { word: "accessible", phonetic: "/əkˈses.ə.bəl/", pos: "adj", meaning: "có thể tiếp cận được", otherForms: [
+                    { word: "access", pos: "n/v", meaning: "sự tiếp cận/tiếp cận" },
+                    { word: "accessibility", pos: "n", meaning: "khả năng tiếp cận" }
+                ], collocations: [{ phrase: "accessible to sb", meaning: "có thể tiếp cận đối với ai" },
+                    { phrase: "make sth accessible", meaning: "làm cái gì có thể tiếp cận" }
+                ], synonyms: ["reachable", "available"], antonyms: ["inaccessible"] },
+            { word: "coverage", phonetic: "/ˈkʌv.ər.ɪdʒ/", pos: "n", meaning: "việc đưa tin/độ bao phủ", otherForms: [
+                    { word: "cover", pos: "v", meaning: "che phủ/bảo hiểm/đưa tin" }
+                ], collocations: [{ phrase: "media coverage", meaning: "việc đưa tin của truyền thông" },
+                    { phrase: "provide coverage", meaning: "cung cấp sự bao phủ" }
+                ], synonyms: ["reporting", "exposure"], antonyms: [] },
+            { word: "announcement", phonetic: "/əˈnaʊns.mənt/", pos: "n", meaning: "lời thông báo/sự tuyên bố",
+                otherForms: [
+                    { word: "announce", pos: "v", meaning: "thông báo/tuyên bố" }
+                ], collocations: [{ phrase: "make an announcement", meaning: "đưa ra thông báo" },
+                    { phrase: "official announcement", meaning: "thông báo chính thức" }
+                ], synonyms: ["statement", "declaration"], antonyms: [] },
+            { word: "promote", phonetic: "/prəˈməʊt/", pos: "v", meaning: "thăng chức/thúc đẩy/quảng bá", otherForms: [
+                    { word: "promotion", pos: "n", meaning: "sự thăng chức/quảng bá" }
+                ], collocations: [{ phrase: "promote sth to sb", meaning: "quảng bá cái gì tới ai" },
+                    { phrase: "actively promote", meaning: "thúc đẩy một cách tích cực" }
+                ], synonyms: ["advertise", "publicize"], antonyms: [] },
+            { word: "engagement", phonetic: "/ɪnˈɡeɪdʒ.mənt/", pos: "n", meaning: "sự tham gia/sự tương tác", otherForms: [
+                    { word: "engage", pos: "v", meaning: "tham gia/thu hút/cam kết" },
+                    { word: "engaging", pos: "adj", meaning: "gợi cảm hứng/lôi cuốn" }
+                ], collocations: [{ phrase: "engagement in sth", meaning: "sự tham gia vào cái gì" },
+                    { phrase: "increase engagement", meaning: "tăng cường sự tương tác" }
+                ], synonyms: ["participation", "involvement"], antonyms: [] },
+            { word: "opinion", phonetic: "/ə'pɪn.jən/", pos: "n", meaning: "ý kiến/quan điểm", otherForms: [
+                    { word: "opine", pos: "v", meaning: "bày tỏ ý kiến" }
+                ], collocations: [{ phrase: "opinion on sth", meaning: "ý kiến về cái gì" },
+                    { phrase: "express an opinion", meaning: "bày tỏ một ý kiến" }
+                ], synonyms: ["view", "perspective"], antonyms: [] },
+            { word: "expose", phonetic: "/ɪk'spəʊz/", pos: "v", meaning: "phơi bày/tiếp xúc", otherForms: [
+                    { word: "exposure", pos: "n", meaning: "sự tiếp xúc/sự phơi bày" }
+                ], collocations: [{ phrase: "expose sb to sth", meaning: "cho ai tiếp xúc với cái gì" },
+                    { phrase: "expose a secret", meaning: "vạch trần một bí mật" }
+                ], synonyms: ["reveal", "uncover"], antonyms: ["conceal"] },
+            { word: "corruption", phonetic: "/kə'rʌp.ʃən/", pos: "n", meaning: "sự tham nhũng/sự đổi bại", otherForms: [
+                    { word: "corrupt", pos: "adj/v", meaning: "bị tham nhũng/đổi bại/mua chuộc" }
+                ], collocations: [{ phrase: "fight against corruption", meaning: "đấu tranh chống tham nhũng" },
+                    { phrase: "widespread corruption", meaning: "tham nhũng trên diện rộng" }
+                ], synonyms: ["bribery", "dishonesty"], antonyms: ["integrity"] },
+            { word: "concise", phonetic: "/kən'saɪs/", pos: "adj", meaning: "ngắn gọn/súc tích", otherForms: [
+                    { word: "concisely", pos: "adv", meaning: "một cách ngắn gọn" }
+                ], collocations: [{ phrase: "concise summary", meaning: "bản tóm tắt ngắn gọn" },
+                    { phrase: "clear and concise", meaning: "rõ ràng và súc tích" }
+                ], synonyms: ["brief", "compact"], antonyms: ["verbose"] },
+            { word: "disadvantaged", phonetic: "/ˌdɪs.ədˈvɑːn.tɪdʒd/", pos: "adj", meaning: "thiệt thòi/khó khăn",
+                otherForms: [
+                    { word: "disadvantage", pos: "n", meaning: "sự bất lợi/điểm yếu" }
+                ], collocations: [{ phrase: "disadvantaged background", meaning: "hoàn cảnh khó khăn" },
+                    { phrase: "disadvantaged children", meaning: "trẻ em thiệt thòi" }
+                ], synonyms: ["underprivileged", "deprived"], antonyms: ["privileged"] },
+            { word: "advert", phonetic: "/ˈæd.vɜːt/", pos: "n", meaning: "bài quảng cáo", otherForms: [
+                    { word: "advertise", pos: "v", meaning: "quảng cáo/rao bán" },
+                    { word: "advertising", pos: "n", meaning: "hoạt động quảng cáo" }
+                ], collocations: [{ phrase: "place an advert", meaning: "đặt một bài quảng cáo" }
+                ], synonyms: ["advertisement", "ad"], antonyms: [] },
+            { word: "identity", phonetic: "/aɪˈden.tə.ti/", pos: "n", meaning: "danh tính/bản sắc", otherForms: [
+                    { word: "identify", pos: "v", meaning: "nhận diện/nhận dạng" },
+                    { word: "identifiable", pos: "adj", meaning: "dễ nhận biết" }
+                ], collocations: [{ phrase: "identity card", meaning: "thẻ căn cước" },
+                    { phrase: "national identity", meaning: "bản sắc dân tộc" }
+                ], synonyms: ["personality", "character"], antonyms: [] },
+            { word: "feature", phonetic: "/ˈfiː.tʃər/", pos: "n/v", meaning: "đặc điểm/tính năng", otherForms: [],
+                collocations: [{ phrase: "key feature", meaning: "đặc điểm chính" },
+                    { phrase: "feature sth prominently", meaning: "mô tả nổi bật cái gì" }
+                ], synonyms: ["characteristic", "attribute"], antonyms: [] },
+            { word: "verify", phonetic: "/ˈver.ɪ.faɪ/", pos: "v", meaning: "xác minh/kiểm tra", otherForms: [
+                    { word: "verification", pos: "n", meaning: "sự xác minh/sự chứng thực" }
+                ], collocations: [{ phrase: "verify the truth of sth", meaning: "xác minh sự thật của cái gì" },
+                    { phrase: "carefully verify", meaning: "xác minh một cách cẩn thận" }
+                ], synonyms: ["confirm", "validate"], antonyms: ["disprove"] },
+            { word: "presence", phonetic: "/ˈprez.əns/", pos: "n", meaning: "sự hiện diện/sự có mặt", otherForms: [
+                    { word: "present", pos: "adj/n/v", meaning: "hiện diện/có mặt/món quà/trình bày/đưa ra" }
+                ], collocations: [{ phrase: "presence of sb/sth", meaning: "sự hiện diện của ai/cái gì" },
+                    { phrase: "online presence", meaning: "sự hiện diện trực tuyến" }
+                ], synonyms: ["attendance", "existence"], antonyms: ["absence"] },
+            { word: "alert", phonetic: "/ə'lɜːt/", pos: "adj/v/n", meaning: "tinh táo/cảnh giác", otherForms: [],
+                collocations: [{ phrase: "alert sb to sth", meaning: "cảnh báo ai về cái gì" },
+                    { phrase: "stay alert", meaning: "giữ sự cảnh giác" }
+                ], synonyms: ["vigilant", "watchful"], antonyms: ["oblivious"] },
+            { word: "falsehood", phonetic: "/ˈfɔːl.s.hʊd/", pos: "n", meaning: "sự sai lầm/lời nói dối", otherForms: [
+                    { word: "false", pos: "adj", meaning: "sai/giả/không thật" },
+                    { word: "falsify", pos: "v", meaning: "làm giả/làm sai lệch" }
+                ], collocations: [{ phrase: "expose a falsehood", meaning: "vạch trần một lời nói dối" },
+                    { phrase: "tell a falsehood", meaning: "nói một lời sai sự thật" }
+                ], synonyms: ["lie", "untruth"], antonyms: ["truth"] },
+            { word: "publicity", phonetic: "/pʌbˈlɪs.ə.ti/", pos: "n", meaning: "sự công khai/sự quảng cáo", otherForms: [
+                    { word: "public", pos: "adj/n", meaning: "công cộng/công chúng" },
+                    { word: "publicize", pos: "v", meaning: "công khai/quảng cáo rộng" }
+                ], collocations: [{ phrase: "seek publicity for sth", meaning: "tìm kiếm sự quảng cáo cho cái gì" },
+                    { phrase: "bad publicity", meaning: "tiếng xấu truyền thông" }
+                ], synonyms: ["public attention", "coverage"], antonyms: [] },
+            { word: "transparent", phonetic: "/trænˈspær.ənt/", pos: "adj", meaning: "minh bạch/trong suốt", otherForms: [
+                    { word: "transparency", pos: "n", meaning: "tính minh bạch/trong suốt" }
+                ], collocations: [{ phrase: "transparent process", meaning: "quy trình minh bạch" },
+                    { phrase: "completely transparent", meaning: "hoàn toàn minh bạch" }
+                ], synonyms: ["clear", "open"], antonyms: ["opaque"] },
+            { word: "communication", phonetic: "/kəˌmjuː.niˈkeɪ.ʃən/", pos: "n", meaning: "sự giao tiếp", otherForms: [
+                    { word: "communicate", pos: "v", meaning: "giao tiếp/trao đổi" },
+                    { word: "communicative", pos: "adj", meaning: "cởi mở/thích giao tiếp" },
+                    { word: "communicable", pos: "adj", meaning: "có thể lây lan/lây nhiễm" }
+                ], collocations: [{ phrase: "communication between A and B", meaning: "sự giao tiếp giữa A và B" },
+                    { phrase: "effective communication", meaning: "giao tiếp hiệu quả" }
+                ], synonyms: ["interaction", "contact"], antonyms: ["silence"] },
+            { word: "credible", phonetic: "/ˈkred.ə.bəl/", pos: "adj", meaning: "đáng tin", otherForms: [
+                    { word: "credibility", pos: "n", meaning: "sự đáng tin/độ uy tín" },
+                    { word: "incredibly", pos: "adv", meaning: "một cách đáng kinh ngạc" }
+                ], collocations: [{ phrase: "prove credible", meaning: "tỏ ra đáng tin" },
+                    { phrase: "credible alternative", meaning: "phương án thay thế đáng tin" }
+                ], synonyms: ["believable", "trustworthy"], antonyms: ["incredible"] },
+            { word: "genuine", phonetic: "/ˈdʒen.juːn/", pos: "adj", meaning: "thật/chính hãng", otherForms: [
+                    { word: "genuinely", pos: "adv", meaning: "một cách chân thành" }
+                ], collocations: [{ phrase: "genuine leather", meaning: "da thật" },
+                    { phrase: "genuine interest", meaning: "sự quan tâm chân thành" }
+                ], synonyms: ["authentic", "real"], antonyms: ["fake"] },
+            { word: "misleading", phonetic: "/ˌmɪsˈliː.dɪŋ/", pos: "adj", meaning: "sai lệch/gây hiểu lầm", otherForms: [
+                    { word: "mislead", pos: "v", meaning: "làm cho lạc đường" }
+                ], collocations: [{ phrase: "misleading information", meaning: "thông tin sai lệch" },
+                    { phrase: "highly misleading", meaning: "rất sai lệch" }
+                ], synonyms: ["deceptive", "confusing"], antonyms: ["clear"] },
+            { word: "obsolete", phonetic: "/ˌɒb.səˈliːt/", pos: "adj", meaning: "cổ xưa/lỗi thời/quá hạn", otherForms: [],
+                collocations: [{ phrase: "become obsolete", meaning: "trở nên lỗi thời" },
+                    { phrase: "render sth obsolete", meaning: "làm cho cái gì lỗi thời" }
+                ], synonyms: ["outdated", "antiquated"], antonyms: ["modern"] },
+            { word: "distinguish", phonetic: "/dɪˈstɪŋ.ɡwɪʃ/", pos: "v", meaning: "phân biệt", otherForms: [
+                    { word: "distinguishable", pos: "adj", meaning: "có thể phân biệt được" }
+                ], collocations: [{ phrase: "distinguish between A and B", meaning: "phân biệt giữa A và B" },
+                    { phrase: "distinguish A from B", meaning: "phân biệt A với B" }
+                ], synonyms: ["differentiate", "discern"], antonyms: ["confuse"] },
+            { word: "controversial", phonetic: "/ˌkɒn.trəˈvɜː.ʃəl/", pos: "adj", meaning: "gây tranh cãi", otherForms: [
+                    { word: "controversy", pos: "n", meaning: "sự tranh cãi/tranh luận" }
+                ], collocations: [{ phrase: "controversial issue", meaning: "vấn đề gây tranh cãi" },
+                    { phrase: "highly controversial", meaning: "gây tranh cãi cao" }
+                ], synonyms: ["contentious", "debatable"], antonyms: ["uncontroversial"] },
+            { word: "limit", phonetic: "/ˈlɪm.ɪt/", pos: "n/v", meaning: "giới hạn/hạn chế", otherForms: [
+                    { word: "limited", pos: "adj", meaning: "có giới hạn/hạn chế" },
+                    { word: "limitation", pos: "n", meaning: "sự hạn chế/nhược điểm" }
+                ], collocations: [{ phrase: "limit sth to sth", meaning: "giới hạn cái gì ở mức nào" },
+                    { phrase: "strictly limit", meaning: "hạn chế một cách nghiêm ngặt" }
+                ], synonyms: ["restrict", "boundary"], antonyms: ["unlimited"] },
+            { word: "extend", phonetic: "/ɪkˈstend/", pos: "v", meaning: "kéo dài/mở rộng/gia hạn", otherForms: [
+                    { word: "extension", pos: "n", meaning: "sự mở rộng/sự gia hạn" },
+                    { word: "extensive", pos: "adj", meaning: "rộng rãi/bao quát" }
+                ], collocations: [{ phrase: "extend a deadline", meaning: "gia hạn một hạn chót" },
+                    { phrase: "extend an invitation", meaning: "gửi một lời mời" }
+                ], synonyms: ["prolong", "expand"], antonyms: ["shorten"] },
+            { word: "enlarge", phonetic: "/ɪnˈlɑːdʒ/", pos: "v", meaning: "phóng to/làm lớn hơn", otherForms: [
+                    { word: "enlargement", pos: "n", meaning: "sự phóng to/sự mở rộng" }
+                ], collocations: [{ phrase: "enlarge a photograph", meaning: "phóng to một bức ảnh" },
+                    { phrase: "enlarge a building", meaning: "mở rộng một tòa nhà" }
+                ], synonyms: ["expand", "magnify"], antonyms: ["shrink"] },
+            { word: "reach", phonetic: "/riːtʃ/", pos: "v/n", meaning: "tiếp cận/đạt tới", otherForms: [],
+                collocations: [{ phrase: "reach a goal", meaning: "đạt được một mục tiêu" },
+                    { phrase: "reach a compromise", meaning: "đạt được một sự thỏa hiệp" }
+                ], synonyms: ["attain", "achieve"], antonyms: ["miss"] },
+            { word: "live", phonetic: "/lɪv/", pos: "v/adj", meaning: "sống/sinh sống", otherForms: [
+                    { word: "lively", pos: "adj", meaning: "sinh động/đầy sức sống" },
+                    { word: "livelihood", pos: "n", meaning: "kế sinh nhai/sinh kế" }
+                ], collocations: [{ phrase: "live in poverty", meaning: "sống trong nghèo khổ" },
+                    { phrase: "earn a livelihood", meaning: "kiếm một kế sinh nhai" }
+                ], synonyms: ["exist", "survive"], antonyms: ["die"] }
+        ];
+
+        // --- UNIT 4: Life Stories (64 từ) — đã có otherForms trong dữ liệu gốc ---
+        // Tôi sẽ sử dụng dữ liệu đã có sẵn từ file trước, bổ sung otherForms cho các từ còn thiếu
+        const lifeStoriesWords = [
+            { word: "biography", phonetic: "/baɪˈɒɡ.rə.fi/", pos: "n", meaning: "tiểu sử", otherForms: [
+                    { word: "biographer", pos: "n", meaning: "người viết tiểu sử" },
+                    { word: "biographical", pos: "adj", meaning: "(thuộc) tiểu sử" }
+                ], collocations: [{ phrase: "write a biography", meaning: "viết tiểu sử" },
+                    { phrase: "official biography", meaning: "tiểu sử chính thức" }
+                ], synonyms: ["life story", "memoir"], antonyms: [] },
+            { word: "game-changer", phonetic: "/ˈɡeɪmˌtʃeɪn.dʒər/", pos: "n", meaning: "yếu tố thay đổi cục diện",
+                otherForms: [], collocations: [{ phrase: "a real game-changer", meaning: "một bước ngoặt thực sự" },
+                    { phrase: "prove to be a game-changer", meaning: "tỏ ra là yếu tố thay đổi cục diện" }
+                ], synonyms: ["milestone", "breakthrough"], antonyms: [] },
+            { word: "incredible", phonetic: "/ɪnˈkred.ə.bəl/", pos: "adj", meaning: "không thể tin được", otherForms: [
+                    { word: "incredibly", pos: "adv", meaning: "một cách kinh ngạc" }
+                ], collocations: [{ phrase: "look incredible", meaning: "trông tuyệt vời" },
+                    { phrase: "find sb/sth incredible", meaning: "thấy ai/cái gì không thể tin được" }
+                ], synonyms: ["unbelievable", "amazing"], antonyms: ["believable"] },
+            { word: "burden", phonetic: "/ˈbɜː.dən/", pos: "n/v", meaning: "gánh nặng/đè nặng lên", otherForms: [
+                    { word: "burdensome", pos: "adj", meaning: "nặng nề/phiền toái" }
+                ], collocations: [{ phrase: "a heavy burden on sb", meaning: "gánh nặng lớn lên ai" },
+                    { phrase: "bear a burden", meaning: "gánh vác gánh nặng" },
+                    { phrase: "burden sb with sth", meaning: "gánh nặng ai bằng cái gì" }
+                ], synonyms: ["load", "weight"], antonyms: [] },
+            { word: "devote", phonetic: "/dɪˈvəʊt/", pos: "v", meaning: "cống hiến/dành hết cho", otherForms: [
+                    { word: "devotion", pos: "n", meaning: "sự cống hiến/sự tận tâm" },
+                    { word: "devoted", pos: "adj", meaning: "hết lòng/tận tụy" }
+                ], collocations: [{ phrase: "devote sth to Ving/sth", meaning: "dành cái gì cho cái gì" },
+                    { phrase: "devote oneself to Ving/sth", meaning: "cống hiến bản thân cho cái gì" }
+                ], synonyms: ["dedicate", "commit"], antonyms: ["neglect"] },
+            { word: "persistent", phonetic: "/pəˈsɪs.tənt/", pos: "adj", meaning: "kiên trì/dai dẳng", otherForms: [
+                    { word: "persistence", pos: "n", meaning: "sự kiên trì/sự cố chấp" },
+                    { word: "persist", pos: "v", meaning: "kiên trì/vẫn tiếp diễn" },
+                    { word: "persistently", pos: "adv", meaning: "một cách kiên trì" }
+                ], collocations: [{ phrase: "persistent efforts", meaning: "những nỗ lực kiên trì" },
+                    { phrase: "persistent rumors", meaning: "tin đồn dai dẳng" },
+                    { phrase: "a persistent problem", meaning: "một vấn đề dai dẳng" }
+                ], synonyms: ["determined", "tenacious"], antonyms: ["irresolute"] },
+            { word: "moving", phonetic: "/ˈmuː.vɪŋ/", pos: "adj", meaning: "cảm động", otherForms: [
+                    { word: "movingly", pos: "adv", meaning: "một cách cảm động" },
+                    { word: "move", pos: "v", meaning: "di chuyển/làm cảm động" }
+                ], collocations: [{ phrase: "a moving story", meaning: "một câu chuyện cảm động" },
+                    { phrase: "find sth moving", meaning: "thấy cái gì cảm động" }
+                ], synonyms: ["touching", "emotional"], antonyms: ["unmoving"] },
+            { word: "landmark", phonetic: "/ˈlænd.mɑːk/", pos: "n", meaning: "cột mốc/địa danh", otherForms: [],
+                collocations: [{ phrase: "a historic landmark", meaning: "một địa danh lịch sử" },
+                    { phrase: "serve as a landmark", meaning: "đóng vai trò như một cột mốc" }
+                ], synonyms: ["milestone", "monument"], antonyms: [] },
+            { word: "exceptional", phonetic: "/ɪkˈsep.ʃən.əl/", pos: "adj", meaning: "xuất chúng/ngoại lệ", otherForms: [
+                    { word: "exceptionally", pos: "adv", meaning: "khác thường/phi thường" },
+                    { word: "exception", pos: "n", meaning: "ngoại lệ" }
+                ], collocations: [{ phrase: "exceptional talent", meaning: "tài năng xuất chúng" },
+                    { phrase: "exceptional circumstances", meaning: "những trường hợp ngoại lệ" },
+                    { phrase: "display exceptional skills", meaning: "thể hiện kỹ năng xuất sắc" }
+                ], synonyms: ["outstanding", "remarkable"], antonyms: ["ordinary"] },
+            { word: "fulfill", phonetic: "/fʊlˈfɪl/", pos: "v", meaning: "hoàn thành/thực hiện", otherForms: [
+                    { word: "fulfillment", pos: "n", meaning: "sự hoàn thành/thỏa mãn" },
+                    { word: "fulfilling", pos: "adj", meaning: "mang lại sự thỏa mãn" }
+                ], collocations: [{ phrase: "fulfill a promise/duty", meaning: "thực hiện lời hứa/nhiệm vụ" },
+                    { phrase: "fulfill requirements", meaning: "đáp ứng các yêu cầu" }
+                ], synonyms: ["achieve", "accomplish"], antonyms: ["neglect"] },
+            { word: "movement", phonetic: "/ˈmuːv.mənt/", pos: "n", meaning: "sự di chuyển/phong trào", otherForms: [
+                    { word: "move", pos: "v/n", meaning: "di chuyển/hành động" }
+                ], collocations: [{ phrase: "social movement", meaning: "phong trào xã hội" },
+                    { phrase: "a sudden movement", meaning: "một sự di chuyển đột ngột" }
+                ], synonyms: ["motion", "campaign"], antonyms: ["stillness"] },
+            { word: "incident", phonetic: "/ˈɪn.sɪ.dənt/", pos: "n", meaning: "sự cố/vụ việc", otherForms: [],
+                collocations: [{ phrase: "a minor incident", meaning: "một sự cố nhỏ" },
+                    { phrase: "report an incident", meaning: "báo cáo một vụ việc" }
+                ], synonyms: ["event", "occurrence"], antonyms: [] },
+            { word: "extension", phonetic: "/ɪkˈsten.ʃən/", pos: "n", meaning: "sự mở rộng/sự gia hạn", otherForms: [
+                    { word: "extend", pos: "v", meaning: "mở rộng/kéo dài" },
+                    { word: "extensive", pos: "adj", meaning: "rộng rãi/bao quát" }
+                ], collocations: [{ phrase: "ask for an extension", meaning: "xin gia hạn" },
+                    { phrase: "a hair extension", meaning: "tóc nối" }
+                ], synonyms: ["expansion", "prolongation"], antonyms: ["shortening"] },
+            { word: "dying", phonetic: "/ˈdaɪ.ɪŋ/", pos: "adj", meaning: "hấp hối/sắp chết", otherForms: [
+                    { word: "die", pos: "v", meaning: "chết/quá đời" },
+                    { word: "death", pos: "n", meaning: "cái chết/sự tử vong" }
+                ], collocations: [{ phrase: "a dying wish", meaning: "di nguyện cuối cùng" },
+                    { phrase: "the dying moments of sth", meaning: "những giây phút cuối của cái gì" }
+                ], synonyms: ["fading", "declining"], antonyms: ["thriving"] },
+            { word: "drop out", phonetic: "/drɒp aʊt/", pos: "phr v", meaning: "bỏ học giữa chừng/bỏ cuộc", otherForms: [],
+                collocations: [{ phrase: "drop out of school", meaning: "bỏ học giữa chừng" },
+                    { phrase: "drop out of a race", meaning: "bỏ cuộc đua" }
+                ], synonyms: ["quit", "withdraw"], antonyms: ["join"] },
+            { word: "pass away", phonetic: "/pɑːs ə'weɪ/", pos: "phr v", meaning: "qua đời", otherForms: [],
+                collocations: [{ phrase: "pass away peacefully", meaning: "qua đời thanh thản" },
+                    { phrase: "pass away after an illness", meaning: "qua đời sau một trận ốm" }
+                ], synonyms: ["die", "expire"], antonyms: ["live"] },
+            { word: "give up", phonetic: "/ɡɪv ʌp/", pos: "phr v", meaning: "từ bỏ", otherForms: [],
+                collocations: [{ phrase: "give up hope", meaning: "từ bỏ hy vọng" },
+                    { phrase: "give up on sb", meaning: "bỏ cuộc, không hy vọng vào ai nữa" }
+                ], synonyms: ["surrender", "relinquish"], antonyms: ["persevere"] },
+            { word: "take on", phonetic: "/teɪk ɒn/", pos: "phr v", meaning: "đảm nhận/nhận vào", otherForms: [],
+                collocations: [{ phrase: "take on a responsibility", meaning: "đảm nhận trách nhiệm" },
+                    { phrase: "take on new staff", meaning: "tuyển thêm nhân viên" }
+                ], synonyms: ["undertake", "assume"], antonyms: [] },
+            { word: "admire", phonetic: "/ədˈmaɪər/", pos: "v", meaning: "ngưỡng mộ", otherForms: [
+                    { word: "admiration", pos: "n", meaning: "sự ngưỡng mộ" },
+                    { word: "admirable", pos: "adj", meaning: "đáng ngưỡng mộ" }
+                ], collocations: [{ phrase: "admire sb for sth", meaning: "ngưỡng mộ ai vì cái gì" },
+                    { phrase: "deeply admire sb", meaning: "sâu sắc ngưỡng mộ ai" }
+                ], synonyms: ["respect", "esteem"], antonyms: ["despise"] },
+            { word: "continuous", phonetic: "/kənˈtɪn.ju.əs/", pos: "adj", meaning: "liên tục/không ngừng", otherForms: [
+                    { word: "continue", pos: "v", meaning: "tiếp tục" },
+                    { word: "continuity", pos: "n", meaning: "sự liên tục/tính nối tiếp" },
+                    { word: "continuously", pos: "adv", meaning: "một cách liên tục" }
+                ], collocations: [{ phrase: "continuous improvement", meaning: "sự cải tiến liên tục" },
+                    { phrase: "continuous rain", meaning: "mưa liên miên" }
+                ], synonyms: ["uninterrupted", "constant"], antonyms: ["intermittent"] },
+            { word: "prominent", phonetic: "/ˈprɒm.ɪ.nənt/", pos: "adj", meaning: "nổi bật/kiệt xuất", otherForms: [
+                    { word: "prominence", pos: "n", meaning: "sự nổi bật/sự xuất chúng" },
+                    { word: "prominently", pos: "adv", meaning: "một cách nổi bật" }
+                ], collocations: [{ phrase: "a prominent figure", meaning: "một nhân vật xuất chúng" },
+                    { phrase: "play a prominent role in sth", meaning: "đóng vai trò nổi bật trong cái gì" }
+                ], synonyms: ["distinguished", "eminent"], antonyms: ["obscure"] },
+            { word: "pay off", phonetic: "/peɪ ɒf/", pos: "phr v", meaning: "mang lại kết quả tốt", otherForms: [],
+                collocations: [{ phrase: "hard work pays off", meaning: "nỗ lực mang lại quả ngọt" },
+                    { phrase: "efforts pay off", meaning: "những cố gắng được đền đáp" }
+                ], synonyms: ["succeed", "produce results"], antonyms: ["fail"] },
+            { word: "build up", phonetic: "/bɪld ʌp/", pos: "phr v", meaning: "tích lũy/tăng cường", otherForms: [],
+                collocations: [{ phrase: "build up confidence", meaning: "tích lũy sự tự tin" },
+                    { phrase: "build up savings", meaning: "tích lũy tiền tiết kiệm" }
+                ], synonyms: ["accumulate", "develop"], antonyms: ["reduce"] },
+            { word: "pursue", phonetic: "/pəˈsjuː/", pos: "v", meaning: "theo đuổi", otherForms: [
+                    { word: "pursuit", pos: "n", meaning: "sự theo đuổi" }
+                ], collocations: [{ phrase: "pursue a career", meaning: "theo đuổi sự nghiệp" },
+                    { phrase: "pursue a policy", meaning: "theo đuổi một chính sách" }
+                ], synonyms: ["chase", "seek"], antonyms: ["abandon"] },
+            { word: "endure", phonetic: "/ɪnˈdjʊər/", pos: "v", meaning: "chịu đựng/kéo dài", otherForms: [
+                    { word: "endurance", pos: "n", meaning: "sự chịu đựng/sức bền" },
+                    { word: "enduring", pos: "adj", meaning: "lâu dài/bền vững" }
+                ], collocations: [{ phrase: "endure pain/hardship", meaning: "chịu đựng đau đớn/gian khổ" },
+                    { phrase: "endure to the end", meaning: "chịu đựng đến cùng" }
+                ], synonyms: ["withstand", "persevere"], antonyms: ["surrender"] },
+            { word: "pull through", phonetic: "/pʊl θruː/", pos: "phr v", meaning: "vượt qua (khó khăn/bệnh tật)",
+                otherForms: [], collocations: [{ phrase: "pull through an illness", meaning: "khỏi bệnh" },
+                    { phrase: "pull through a crisis", meaning: "vượt qua khủng hoảng" }
+                ], synonyms: ["recover", "survive"], antonyms: ["succumb"] },
+            { word: "milestone", phonetic: "/ˈmaɪl.stəʊn/", pos: "n", meaning: "cột mốc quan trọng", otherForms: [],
+                collocations: [{ phrase: "reach a milestone", meaning: "đạt được một cột mốc" },
+                    { phrase: "celebrate a milestone", meaning: "ăn mừng một cột mốc" }
+                ], synonyms: ["achievement", "landmark"], antonyms: [] },
+            { word: "brilliant", phonetic: "/ˈbrɪl.i.ənt/", pos: "adj", meaning: "thông minh/xuất sắc", otherForms: [
+                    { word: "brilliantly", pos: "adv", meaning: "một cách rực rỡ/xuất sắc" }
+                ], collocations: [{ phrase: "a brilliant idea", meaning: "một ý tưởng xuất sắc" },
+                    { phrase: "a brilliant career", meaning: "một sự nghiệp rực rỡ" }
+                ], synonyms: ["genius", "intelligent"], antonyms: ["dull"] },
+            { word: "humble", phonetic: "/ˈhʌm.bəl/", pos: "adj", meaning: "khiêm tốn/nhún nhường", otherForms: [
+                    { word: "humility", pos: "n", meaning: "sự khiêm tốn" },
+                    { word: "humbly", pos: "adv", meaning: "một cách khiêm tốn" }
+                ], collocations: [{ phrase: "a humble man", meaning: "một người khiêm tốn" },
+                    { phrase: "humble beginnings", meaning: "xuất thân nghèo khổ" }
+                ], synonyms: ["modest", "unassuming"], antonyms: ["arrogant"] },
+            { word: "live up to", phonetic: "/lɪv ʌp tuː/", pos: "phr v", meaning: "đáp ứng được/sống xứng đáng với",
+                otherForms: [], collocations: [{ phrase: "live up to expectations", meaning: "đáp ứng được kỳ vọng" },
+                    { phrase: "live up to a reputation", meaning: "sống xứng đáng với danh tiếng" }
+                ], synonyms: ["fulfill", "meet"], antonyms: ["disappoint"] },
+            { word: "critical", phonetic: "/ˈkrɪt.ɪ.kəl/", pos: "adj", meaning: "chỉ trích/quan trọng", otherForms: [
+                    { word: "criticism", pos: "n", meaning: "sự chỉ trích/lời phê bình" },
+                    { word: "criticize", pos: "v", meaning: "chỉ trích/phê bình" },
+                    { word: "critically", pos: "adv", meaning: "một cách nghiêm trọng" }
+                ], collocations: [{ phrase: "be critical of sb/sth", meaning: "chỉ trích ai/cái gì" },
+                    { phrase: "play a critical role in sth", meaning: "đóng vai trò quyết định trong cái gì" },
+                    { phrase: "in a critical condition", meaning: "trong tình trạng nguy kịch" }
+                ], synonyms: ["crucial", "disapproving"], antonyms: ["uncritical"] },
+            { word: "absolute", phonetic: "/ˈæb.sə.luːt/", pos: "adj", meaning: "tuyệt đối/hoàn toàn", otherForms: [
+                    { word: "absolutely", pos: "adv", meaning: "hoàn toàn/chắc chắn" }
+                ], collocations: [{ phrase: "absolute trust", meaning: "sự tin tưởng tuyệt đối" },
+                    { phrase: "an absolute certainty", meaning: "một điều chắc chắn hoàn toàn" }
+                ], synonyms: ["complete", "unconditional"], antonyms: ["relative"] },
+            { word: "intellect", phonetic: "/ˈɪn.tə.lekt/", pos: "n", meaning: "trí tuệ/năng lực trí tuệ", otherForms: [
+                    { word: "intellectual", pos: "adj/n", meaning: "thuộc trí tuệ/người trí thức" }
+                ], collocations: [{ phrase: "a man of intellect", meaning: "một người có trí tuệ" },
+                    { phrase: "develop the intellect", meaning: "phát triển trí tuệ" }
+                ], synonyms: ["intelligence", "mind"], antonyms: [] },
+            { word: "resilience", phonetic: "/rɪˈzɪl.i.əns/", pos: "n", meaning: "khả năng phục hồi", otherForms: [
+                    { word: "resilient", pos: "adj", meaning: "kiên cường/đàn hồi" }
+                ], collocations: [{ phrase: "show great resilience", meaning: "thể hiện sự kiên cường lớn" },
+                    { phrase: "psychological resilience", meaning: "sự kiên cường về tâm lý" }
+                ], synonyms: ["toughness", "flexibility"], antonyms: ["vulnerability"] },
+            { word: "downside", phonetic: "/ˈdaʊn.saɪd/", pos: "n", meaning: "mặt trái/khuyết điểm", otherForms: [],
+                collocations: [{ phrase: "the downside of sth", meaning: "mặt trái của cái gì" },
+                    { phrase: "have a serious downside", meaning: "có một nhược điểm nghiêm trọng" }
+                ], synonyms: ["drawback", "disadvantage"], antonyms: ["upside"] },
+            { word: "adversity", phonetic: "/ədˈvɜː.sə.ti/", pos: "n", meaning: "nghịch cảnh", otherForms: [
+                    { word: "adverse", pos: "adj", meaning: "bất lợi/hại" },
+                    { word: "adversely", pos: "adv", meaning: "một cách bất lợi/tiêu cực" }
+                ], collocations: [{ phrase: "face adversity", meaning: "đối mặt với nghịch cảnh" },
+                    { phrase: "in the face of adversity", meaning: "trước nghịch cảnh" }
+                ], synonyms: ["hardship", "misfortune"], antonyms: ["prosperity"] },
+            { word: "illustration", phonetic: "/ˌɪl.əˈstreɪ.ʃən/", pos: "n", meaning: "hình minh họa", otherForms: [
+                    { word: "illustrate", pos: "v", meaning: "minh họa/làm rõ" },
+                    { word: "illustrative", pos: "adj", meaning: "để minh họa" }
+                ], collocations: [{ phrase: "a clear illustration of sth", meaning: "một minh chứng rõ ràng của cái gì" },
+                    { phrase: "for the purpose of illustration", meaning: "nhằm mục đích minh họa" }
+                ], synonyms: ["example", "depiction"], antonyms: [] },
+            { word: "deal with", phonetic: "/diːl wɪð/", pos: "phr v", meaning: "giải quyết/đối phó với", otherForms: [],
+                collocations: [{ phrase: "deal with a problem", meaning: "giải quyết một vấn đề" },
+                    { phrase: "deal with customers", meaning: "làm việc với khách hàng" }
+                ], synonyms: ["handle", "manage"], antonyms: ["ignore"] },
+            { word: "dedicated", phonetic: "/ˈded.ɪ.keɪ.tɪd/", pos: "adj", meaning: "tận tụy/tận tâm", otherForms: [
+                    { word: "dedicate", pos: "v", meaning: "cống hiến/dâng hiến" },
+                    { word: "dedication", pos: "n", meaning: "sự tận tụy/sự hiến dâng" }
+                ], collocations: [{ phrase: "dedicated to Ving/sth", meaning: "tận tụy làm việc gì/cho cái gì" },
+                    { phrase: "a dedicated team", meaning: "một đội ngũ tận tụy" }
+                ], synonyms: ["committed", "devoted"], antonyms: ["indifferent"] },
+            // Test 2
+            { word: "determined", phonetic: "/dɪˈtɜː.mɪnd/", pos: "adj", meaning: "quyết tâm", otherForms: [
+                    { word: "determination", pos: "n", meaning: "sự quyết tâm" },
+                    { word: "determine", pos: "v", meaning: "quyết định/xác định" }
+                ], collocations: [{ phrase: "be determined to do sth", meaning: "quyết tâm làm gì" },
+                    { phrase: "determined efforts", meaning: "những nỗ lực quyết tâm" }
+                ], synonyms: ["resolute", "firm"], antonyms: ["irresolute"] },
+            { word: "memorable", phonetic: "/ˈmem.ər.ə.bəl/", pos: "adj", meaning: "đáng nhớ", otherForms: [
+                    { word: "memory", pos: "n", meaning: "trí nhớ/kỷ niệm" },
+                    { word: "memorize", pos: "v", meaning: "ghi nhớ/học thuộc lòng" },
+                    { word: "memorably", pos: "adv", meaning: "một cách đáng nhớ" }
+                ], collocations: [{ phrase: "a memorable experience", meaning: "một trải nghiệm đáng nhớ" },
+                    { phrase: "make sth memorable", meaning: "làm cho cái gì trở nên đáng nhớ" }
+                ], synonyms: ["unforgettable", "notable"], antonyms: ["forgettable"] },
+            { word: "succeed", phonetic: "/səkˈsiːd/", pos: "v", meaning: "thành công/nối ngôi", otherForms: [
+                    { word: "success", pos: "n", meaning: "sự thành công" },
+                    { word: "successful", pos: "adj", meaning: "thành công" },
+                    { word: "successfully", pos: "adv", meaning: "một cách thành công" }
+                ], collocations: [{ phrase: "succeed in doing sth", meaning: "thành công trong việc làm gì" },
+                    { phrase: "succeed to the throne", meaning: "nối ngôi vua" },
+                    { phrase: "desire to succeed", meaning: "khao khát thành công" }
+                ], synonyms: ["prosper", "triumph"], antonyms: ["fail"] },
+            { word: "realistic", phonetic: "/ˌrɪəˈlɪs.tɪk/", pos: "adj", meaning: "thực tế/khả thi", otherForms: [
+                    { word: "realism", pos: "n", meaning: "chủ nghĩa thực tế" },
+                    { word: "reality", pos: "n", meaning: "thực tế/thực tại" },
+                    { word: "realistically", pos: "adv", meaning: "một cách thực tế" }
+                ], collocations: [{ phrase: "be realistic about sth", meaning: "thực tế về cái gì" },
+                    { phrase: "realistic expectations", meaning: "những kỳ vọng thực tế" }
+                ], synonyms: ["practical", "sensible"], antonyms: ["unrealistic"] },
+            { word: "genius", phonetic: "/ˈdʒiː.ni.əs/", pos: "n", meaning: "thiên tài", otherForms: [],
+                collocations: [{ phrase: "a stroke of genius", meaning: "một ý tưởng thiên tài" },
+                    { phrase: "a creative genius", meaning: "một thiên tài sáng tạo" }
+                ], synonyms: ["prodigy", "mastermind"], antonyms: [] },
+            { word: "expose", phonetic: "/ɪkˈspəʊz/", pos: "v", meaning: "phơi bày/tiếp xúc", otherForms: [
+                    { word: "exposure", pos: "n", meaning: "sự phơi bày/sự tiếp xúc" }
+                ], collocations: [{ phrase: "expose sb/sth to sth", meaning: "tiếp xúc ai/cái gì với cái gì" },
+                    { phrase: "expose a secret", meaning: "phơi bày một bí mật" }
+                ], synonyms: ["reveal", "uncover"], antonyms: ["conceal"] },
+            { word: "reclusive", phonetic: "/rɪˈkluː.sɪv/", pos: "adj", meaning: "ẩn dật/cô lập", otherForms: [
+                    { word: "recluse", pos: "n", meaning: "người ẩn dật" },
+                    { word: "reclusion", pos: "n", meaning: "sự ấn dật/sự cô lập" }
+                ], collocations: [{ phrase: "lead a reclusive life", meaning: "sống một cuộc đời ẩn dật" },
+                    { phrase: "a reclusive billionaire", meaning: "một tỷ phú ẩn dật" }
+                ], synonyms: ["hermetic", "solitary"], antonyms: ["sociable"] },
+            { word: "renowned", phonetic: "/rɪˈnaʊnd/", pos: "adj", meaning: "nổi tiếng", otherForms: [
+                    { word: "renown", pos: "n", meaning: "danh tiếng/sự nổi tiếng" }
+                ], collocations: [{ phrase: "be renowned for sth", meaning: "nổi tiếng vì cái gì" },
+                    { phrase: "be renowned as sth", meaning: "nổi tiếng như là cái gì" }
+                ], synonyms: ["famous", "celebrated"], antonyms: ["unknown"] },
+            { word: "indelible", phonetic: "/ɪnˈdel.ə.bəl/", pos: "adj", meaning: "không thể xóa nhòa", otherForms: [
+                    { word: "indelibly", pos: "adv", meaning: "một cách không xóa nhòa" }
+                ], collocations: [{ phrase: "leave an indelible impression on sb", meaning: "để lại ấn tượng sâu đậm cho ai" },
+                    { phrase: "indelible ink", meaning: "mực không xóa được" }
+                ], synonyms: ["permanent", "unforgettable"], antonyms: ["erasable"] },
+            { word: "grounded", phonetic: "/ˈɡraʊn.dɪd/", pos: "adj", meaning: "thực tế/vững vàng", otherForms: [
+                    { word: "ground", pos: "n/v", meaning: "mặt đất/bãi đất/dựa trên" }
+                ], collocations: [{ phrase: "stay grounded", meaning: "giữ mình thực tế" },
+                    { phrase: "a grounded person", meaning: "một người sống thực tế" }
+                ], synonyms: ["sensible", "practical"], antonyms: ["unrealistic"] },
+            { word: "arrogant", phonetic: "/ˈær.ə.ɡənt/", pos: "adj", meaning: "kiêu ngạo/ngạo mạn", otherForms: [
+                    { word: "arrogance", pos: "n", meaning: "sự kiêu ngạo/tính tự phụ" },
+                    { word: "arrogantly", pos: "adv", meaning: "một cách kiêu ngạo" }
+                ], collocations: [{ phrase: "be arrogant about sth", meaning: "kiêu ngạo về cái gì" },
+                    { phrase: "an arrogant attitude", meaning: "một thái độ kiêu ngạo" }
+                ], synonyms: ["haughty", "proud"], antonyms: ["humble"] },
+            { word: "indispensable", phonetic: "/ˌɪn.dɪˈspen.sə.bəl/", pos: "adj", meaning: "không thể thiếu/thiết yếu",
+                otherForms: [
+                    { word: "indispensability", pos: "n", meaning: "tính chất không thể thiếu" }
+                ], collocations: [{ phrase: "be indispensable to sb/sth", meaning: "không thể thiếu đối với ai/cái gì" },
+                    { phrase: "an indispensable part of sth", meaning: "một phần không thể thiếu của cái gì" }
+                ], synonyms: ["essential", "vital"], antonyms: ["dispensable"] },
+            { word: "life-altering", phonetic: "/ˈlaɪfˌɔːl.tər.ɪŋ/", pos: "adj", meaning: "thay đổi cuộc đời", otherForms: [],
+                collocations: [{ phrase: "a life-altering decision", meaning: "một quyết định thay đổi cuộc đời" },
+                    { phrase: "life-altering consequences", meaning: "những hậu quả thay đổi cuộc sống" }
+                ], synonyms: ["transformative", "game-changing"], antonyms: [] },
+            { word: "far-reaching", phonetic: "/ˌfɑːˈriː.tʃɪŋ/", pos: "adj", meaning: "có tác động sâu rộng",
+                otherForms: [], collocations: [{ phrase: "far-reaching consequences/effects", meaning: "những hậu quả/tác động sâu rộng" }],
+                synonyms: ["extensive", "profound"], antonyms: ["limited"] },
+            { word: "ambition", phonetic: "/æmˈbɪʃ.ən/", pos: "n", meaning: "tham vọng/hoài bão", otherForms: [
+                    { word: "ambitious", pos: "adj", meaning: "tham vọng" }
+                ], collocations: [{ phrase: "achieve an ambition", meaning: "đạt được hoài bão" },
+                    { phrase: "fulfill an ambition", meaning: "thực hiện tham vọng" }
+                ], synonyms: ["aspiration", "goal"], antonyms: [] },
+            { word: "prospect", phonetic: "/ˈprɒs.pekt/", pos: "n", meaning: "triển vọng/viễn cảnh", otherForms: [
+                    { word: "prospective", pos: "adj", meaning: "tiềm năng" }
+                ], collocations: [{ phrase: "job/career prospects", meaning: "triển vọng nghề nghiệp" },
+                    { phrase: "the prospect of sth/doing sth", meaning: "viễn cảnh của cái gì/làm cái gì" }
+                ], synonyms: ["outlook", "expectation"], antonyms: [] },
+            { word: "adapt to", phonetic: "/əˈdæpt tuː/", pos: "phr v", meaning: "thích nghi với", otherForms: [
+                    { word: "adaptation", pos: "n", meaning: "sự thích nghi/chuyển thể" },
+                    { word: "adaptable", pos: "adj", meaning: "có khả năng thích nghi" }
+                ], collocations: [{ phrase: "adapt to changes", meaning: "thích nghi với những thay đổi" },
+                    { phrase: "adapt to a new environment", meaning: "thích nghi với môi trường mới" }
+                ], synonyms: ["adjust to", "acclimate to"], antonyms: [] },
+            { word: "in the face of", phonetic: "/ɪn ðə feɪs ɒv/", pos: "phrase", meaning: "bất chấp/đối mặt với",
+                otherForms: [], collocations: [{ phrase: "in the face of adversity", meaning: "đối mặt với nghịch cảnh" },
+                    { phrase: "in the face of danger", meaning: "đối mặt với nguy hiểm" }
+                ], synonyms: ["despite", "confronting"], antonyms: [] },
+            { word: "driven", phonetic: "/ˈdrɪv.ən/", pos: "adj", meaning: "có động lực mạnh mẽ", otherForms: [
+                    { word: "drive", pos: "n/v", meaning: "sự thúc đẩy/động lực/lái xe" }
+                ], collocations: [{ phrase: "drive to do sth", meaning: "động lực để làm gì" },
+                    { phrase: "an economic drive", meaning: "một nỗ lực kinh tế" }
+                ], synonyms: ["motivated", "determined"], antonyms: ["lackadaisical"] },
+            { word: "storytelling", phonetic: "/ˈstɔː.riˌtel.ɪŋ/", pos: "n", meaning: "nghệ thuật kể chuyện", otherForms: [
+                    { word: "storyteller", pos: "n", meaning: "người kể chuyện" }
+                ], collocations: [{ phrase: "visual storytelling", meaning: "nghệ thuật kể chuyện bằng hình ảnh" },
+                    { phrase: "the art of storytelling", meaning: "nghệ thuật kể chuyện" }
+                ], synonyms: ["narration", "story-telling"], antonyms: [] },
+            { word: "set sb apart", phonetic: "/set sʌmbədi əˈpɑːt/", pos: "phr v", meaning: "làm ai đó trở nên khác biệt",
+                otherForms: [], collocations: [], synonyms: ["distinguish", "differentiate"], antonyms: [] },
+            { word: "lose track of", phonetic: "/luːz træk ɒv/", pos: "phrase", meaning: "mất dấu/quên mất",
+                otherForms: [], collocations: [], synonyms: ["misplace", "forget"], antonyms: ["keep track of"] },
+            { word: "permanent", phonetic: "/ˈpɜː.mə.nənt/", pos: "adj", meaning: "lâu dài/vĩnh viễn", otherForms: [
+                    { word: "permanently", pos: "adv", meaning: "một cách lâu dài" },
+                    { word: "permanence", pos: "n", meaning: "sự lâu dài/tính vĩnh cửu" }
+                ], collocations: [{ phrase: "a permanent job/employment", meaning: "một công việc lâu dài" },
+                    { phrase: "permanent damage", meaning: "thiệt hại vĩnh viễn" }
+                ], synonyms: ["lasting", "enduring"], antonyms: ["temporary"] },
+            { word: "motivation", phonetic: "/ˌməʊ.tɪˈveɪ.ʃən/", pos: "n", meaning: "động lực/sự thúc đẩy", otherForms: [
+                    { word: "motivate", pos: "v", meaning: "thúc đẩy/tạo động lực" },
+                    { word: "motive", pos: "n", meaning: "động cơ (hành động)" },
+                    { word: "motivational", pos: "adj", meaning: "thuộc về động lực" }
+                ], collocations: [{ phrase: "lack motivation", meaning: "thiếu động lực" },
+                    { phrase: "a source of motivation", meaning: "một nguồn động lực" }
+                ], synonyms: ["incentive", "drive"], antonyms: ["demotivation"] },
+            { word: "unoriginal", phonetic: "/ˌʌn.əˈrɪdʒ.ən.əl/", pos: "adj", meaning: "không nguyên bản", otherForms: [
+                    { word: "origin", pos: "n", meaning: "nguồn gốc/căn nguyên" },
+                    { word: "original", pos: "adj/n", meaning: "gốc/nguyên bản/độc đáo" },
+                    { word: "originality", pos: "n", meaning: "tính độc đáo/nguyên bản" }
+                ], collocations: [{ phrase: "an unoriginal idea", meaning: "một ý tưởng thiếu sáng tạo" },
+                    { phrase: "sound unoriginal", meaning: "nghe có vẻ rập khuôn" },
+                    { phrase: "unoriginal work", meaning: "tác phẩm sao chép" }
+                ], synonyms: ["derivative", "imitative"], antonyms: ["original"] }
+        ];
+
+        // --- UNIT 5: Ôn tập tổng hợp (mix 50 từ ngẫu nhiên) ---
+        function shuffleArray(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function buildMixUnit(count) {
+            const all = [...unit1Words, ...unit2Words, ...unit3Words, ...lifeStoriesWords];
+            const seen = new Set();
+            const unique = [];
+            all.forEach(w => { if (!seen.has(w.word)) { seen.add(w.word);
+                    unique.push(w); } });
+            return shuffleArray(unique).slice(0, Math.min(count, unique.length));
+        }
+        const unit5Words = buildMixUnit(50);
+
+        const UNITS = {
+            unit1: { name: "The World of Work", words: unit1Words },
+            unit2: { name: "Artificial Intelligence", words: unit2Words },
+            unit3: { name: "The World of Mass Media", words: unit3Words },
+            unit4: { name: "Life Stories", words: lifeStoriesWords },
+            unit5: { name: "Ôn Tập Tổng Hợp (Mix 50)", words: unit5Words }
+        };
+
+        // ================================================================
+        //  APP STATE
+        // ================================================================
+        let currentUnitKey = 'unit1';
+        let currentIndex = 0;
+        let isFlipped = false;
+        let currentList = [];
+        let isRandomMode = false;
+        let randomOrder = [];
+        let randomIndex = 0;
+        let isFavoriteMode = false;
+
+        // Favorites: lưu dạng { unitKey: [wordId, ...] } nhưng wordId = word
+        let favorites = {};
+
+        let selectedVoice = null;
+        let speechRate = 0.95;
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isSwiping = false;
+        let swipeAxis = null;
+
+        // ================================================================
+        //  DOM REFS
+        // ================================================================
+        const pageHome = document.getElementById('pageHome');
+        const pageMode = document.getElementById('pageMode');
+        const pageFlashcard = document.getElementById('pageFlashcard');
+        const unitGrid = document.getElementById('unitGrid');
+        const fcContainer = document.getElementById('fcContainer');
+        const fcUnitTitle = document.getElementById('fcUnitTitle');
+        const fcCount = document.getElementById('fcCount');
+        const modeUnitTitle = document.getElementById('modeUnitTitle');
+        const backBtn = document.getElementById('backBtn');
+        const pageTitle = document.getElementById('pageTitle');
+        const fcSettingsBtn = document.getElementById('fcSettingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const voiceSelect = document.getElementById('voiceSelect');
+        const speedRange = document.getElementById('speedRange');
+        const speedLabel = document.getElementById('speedLabel');
+        const settingsCancel = document.getElementById('settingsCancel');
+        const modeOrder = document.getElementById('modeOrder');
+        const modeRandom = document.getElementById('modeRandom');
+        const modeFavorite = document.getElementById('modeFavorite');
+        const toastEl = document.getElementById('toast');
+
+        // ================================================================
+        //  SPEECH
+        // ================================================================
+        function getVoices() { return window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+
+        function populateVoices() {
+            const voices = getVoices();
+            const currentVal = voiceSelect.value;
+            voiceSelect.innerHTML = '';
+            const enVoices = voices.filter(v => v.lang.startsWith('en'));
+            if (enVoices.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = 'Không có giọng đọc tiếng Anh';
+                voiceSelect.appendChild(opt);
+                return;
+            }
+            enVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.name;
+                opt.textContent = `${v.name} (${v.lang})`;
+                voiceSelect.appendChild(opt);
+            });
+            if (currentVal && Array.from(voiceSelect.options).some(o => o.value === currentVal)) {
+                voiceSelect.value = currentVal;
+            } else {
+                const sam = enVoices.find(v => v.name.includes('Samantha'));
+                voiceSelect.value = sam ? sam.name : enVoices[0]?.name || '';
+            }
+            selectedVoice = voiceSelect.value || null;
+        }
+
+        function speakText(text) {
+            if (!text || typeof speechSynthesis === 'undefined') return;
+            try {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = speechRate;
+                utterance.pitch = 1.0;
+                utterance.volume = 1;
+                const voices = getVoices();
+                let voice = voices.find(v => v.name === selectedVoice);
+                if (!voice) {
+                    voice = voices.find(v => v.lang.startsWith('en-US') && v.name.includes('Samantha'));
+                    if (!voice) voice = voices.find(v => v.lang.startsWith('en-US'));
+                    if (!voice) voice = voices.find(v => v.lang.startsWith('en'));
+                }
+                if (voice) utterance.voice = voice;
+                speechSynthesis.speak(utterance);
+            } catch (e) { /* ignore */ }
+        }
+
+        if (typeof speechSynthesis !== 'undefined') {
+            speechSynthesis.getVoices();
+            speechSynthesis.onvoiceschanged = () => { populateVoices(); };
+        }
+
+        // ================================================================
+        //  TOAST
+        // ================================================================
+        let toastTimer = null;
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2000);
+        }
+
+        // ================================================================
+        //  FAVORITES
+        // ================================================================
+        function loadFavorites() {
+            try {
+                const data = localStorage.getItem('vocab_favorites');
+                if (data) favorites = JSON.parse(data);
+                else favorites = {};
+            } catch (e) { favorites = {}; }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem('vocab_favorites', JSON.stringify(favorites));
+            } catch (e) {}
+        }
+
+        function isFavorite(unitKey, word) {
+            return favorites[unitKey] && favorites[unitKey].includes(word);
+        }
+
+        function toggleFavorite(unitKey, word) {
+            if (!favorites[unitKey]) favorites[unitKey] = [];
+            const idx = favorites[unitKey].indexOf(word);
+            if (idx > -1) {
+                favorites[unitKey].splice(idx, 1);
+                if (favorites[unitKey].length === 0) delete favorites[unitKey];
+                showToast('Đã bỏ yêu thích');
+            } else {
+                favorites[unitKey].push(word);
+                showToast('⭐ Đã thêm vào yêu thích');
+            }
+            saveFavorites();
+            // Nếu đang ở chế độ favorite, cập nhật lại danh sách
+            if (isFavoriteMode) {
+                // Reload danh sách và render lại
+                const unit = UNITS[currentUnitKey];
+                if (unit) {
+                    const favWords = (favorites[currentUnitKey] || []);
+                    currentList = unit.words.filter(w => favWords.includes(w.word));
+                    if (currentList.length === 0) {
+                        showToast('Không có từ yêu thích nào trong Unit này');
+                        // Quay về chế độ thường
+                        isFavoriteMode = false;
+                        currentList = [...unit.words];
+                    }
+                    currentIndex = 0;
+                    isFlipped = false;
+                    renderFlashcard();
+                }
+            } else {
+                // Cập nhật nút yêu thích trên card hiện tại
+                const favBtn = document.querySelector('.favorite-btn');
+                if (favBtn) {
+                    const word = favBtn.dataset.word;
+                    if (word && isFavorite(currentUnitKey, word)) {
+                        favBtn.classList.add('active');
+                        favBtn.textContent = '⭐';
+                    } else {
+                        favBtn.classList.remove('active');
+                        favBtn.textContent = '☆';
+                    }
+                }
+            }
+        }
+
+        // ================================================================
+        //  NAVIGATION
+        // ================================================================
+        function showPage(page) {
+            pageHome.classList.remove('active');
+            pageMode.classList.remove('active');
+            pageFlashcard.classList.remove('active');
+            if (page === 'home') {
+                pageHome.classList.add('active');
+                backBtn.classList.add('hidden');
+                pageTitle.textContent = '📚 Từ Vựng Đọc Hiểu';
+            } else if (page === 'mode') {
+                pageMode.classList.add('active');
+                backBtn.classList.remove('hidden');
+                pageTitle.textContent = 'Chọn chế độ học';
+            } else {
+                pageFlashcard.classList.add('active');
+                backBtn.classList.remove('hidden');
+                pageTitle.textContent = 'Flashcard';
+            }
+        }
+
+        function goBack() {
+            if (pageFlashcard.classList.contains('active') || pageMode.classList.contains('active')) {
+                showPage('home');
+                renderHome();
+            } else {
+                showPage('home');
+                renderHome();
+            }
+        }
+
+        // ================================================================
+        //  RENDER HOME
+        // ================================================================
+        function renderHome() {
+            const unitKeys = Object.keys(UNITS);
+            unitGrid.innerHTML = unitKeys.map((key, idx) => {
+                const unit = UNITS[key];
+                return `
+                    <div class="unit-card" data-unit="${key}">
+                        <div class="unit-num">Unit ${idx + 1}</div>
+                        <div class="unit-title">${unit.name}</div>
+                        <div class="unit-count">${unit.words.length} từ</div>
+                        <div class="unit-glow"></div>
+                    </div>
+                `;
+            }).join('');
+            document.querySelectorAll('.unit-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const key = this.dataset.unit;
+                    openUnit(key);
+                });
+            });
+        }
+
+        // ================================================================
+        //  OPEN UNIT → MODE
+        // ================================================================
+        function openUnit(key) {
+            currentUnitKey = key;
+            const unit = UNITS[key];
+            modeUnitTitle.textContent = unit.name;
+            showPage('mode');
+        }
+
+        // ================================================================
+        //  START FLASHCARD
+        // ================================================================
+        function startFlashcard(mode) {
+            isRandomMode = (mode === 'random');
+            isFavoriteMode = (mode === 'favorite');
+            const unit = UNITS[currentUnitKey];
+            let words = [...unit.words];
+
+            if (isFavoriteMode) {
+                const favWords = (favorites[currentUnitKey] || []);
+                words = words.filter(w => favWords.includes(w.word));
+                if (words.length === 0) {
+                    showToast('Chưa có từ yêu thích nào trong Unit này');
+                    isFavoriteMode = false;
+                    words = [...unit.words];
+                }
+            }
+
+            currentList = words;
+            if (isRandomMode) {
+                randomOrder = Array.from({ length: currentList.length }, (_, i) => i);
+                for (let i = randomOrder.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [randomOrder[i], randomOrder[j]] = [randomOrder[j], randomOrder[i]];
+                }
+                randomIndex = 0;
+                currentIndex = randomOrder[0] || 0;
+            } else {
+                currentIndex = 0;
+                randomOrder = [];
+                randomIndex = 0;
+            }
+            isFlipped = false;
+            showPage('flashcard');
+            renderFlashcard();
+        }
+
+        // ================================================================
+        //  RENDER FLASHCARD — CÓ WORDFORM (otherForms) VÀ FAVORITE
+        // ================================================================
+        function renderFlashcard() {
+            const unit = UNITS[currentUnitKey];
+            if (!unit) return;
+            const total = currentList.length;
+            if (total === 0) {
+                fcContainer.innerHTML =
+                    `<div class="text-center" style="padding:40px;color:var(--text-tertiary);">Không có từ vựng</div>`;
+                return;
+            }
+
+            let idx = currentIndex;
+            if (isRandomMode) {
+                if (randomIndex >= randomOrder.length) randomIndex = 0;
+                idx = randomOrder[randomIndex] !== undefined ? randomOrder[randomIndex] : 0;
+                currentIndex = idx;
+            } else {
+                if (currentIndex >= total) currentIndex = 0;
+                idx = currentIndex;
+            }
+
+            const card = currentList[idx];
+            fcUnitTitle.textContent = unit.name;
+            const displayIdx = isRandomMode ? randomIndex + 1 : idx + 1;
+            fcCount.textContent = `${displayIdx} / ${total}`;
+
+            // Check favorite
+            const isFav = isFavorite(currentUnitKey, card.word);
+
+            // === FRONT: TỪ + PHIÊN ÂM + TỪ LOẠI + NÚT AUDIO + FAVORITE ===
+            const frontContent = `
+                <div class="pos">${card.pos || ''}</div>
+                <div class="word">${card.word}</div>
+                <div class="pron">${card.phonetic || ''}</div>
+                <button class="audio-btn" id="fcAudioBtn">🔊</button>
+                <div class="hint">👆 Nhấn để lật + nghe</div>
+                <button class="favorite-btn ${isFav ? 'active' : ''}" data-word="${card.word}" id="favoriteBtn">${isFav ? '⭐' : '☆'}</button>
+            `;
+
+            // === BACK: NGHĨA + WORDFORM + COLLOCATIONS + ĐỒNG NGHĨA + TRÁI NGHĨA ===
+            let backHtml = `<div class="meaning">${card.meaning}</div>`;
+
+            // --- Wordform (otherForms) ---
+            if (card.otherForms && card.otherForms.length > 0) {
+                backHtml += `<div class="detail-label">Các dạng từ khác</div><div class="wordform-list">`;
+                card.otherForms.forEach(of => {
+                    backHtml += `
+                        <div class="wordform-item">
+                            <span class="wf-word">${of.word}</span>
+                            <span class="wf-pos">${of.pos || ''}</span>
+                            <span class="wf-meaning">${of.meaning || ''}</span>
+                        </div>
+                    `;
+                });
+                backHtml += `</div>`;
+            }
+
+            // --- Collocations ---
+            if (card.collocations && card.collocations.length > 0) {
+                backHtml += `<div class="detail-label">Collocations</div>`;
+                card.collocations.forEach((coll, i) => {
+                    const collId = `coll-${idx}-${i}`;
+                    backHtml += `
+                        <div class="colloc-item">
+                            <span class="phrase">${coll.phrase}</span>
+                            <button class="see-more-btn" data-coll-id="${collId}">🔍</button>
+                            <span class="colloc-meaning" id="${collId}">${coll.meaning || '—'}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            // --- Synonyms ---
+            if (card.synonyms && card.synonyms.length > 0) {
+                backHtml += `<div class="detail-label">Đồng nghĩa</div><div class="syn-list">${card.synonyms.map(s => `<span>${s}</span>`).join('')}</div>`;
+            }
+
+            // --- Antonyms ---
+            if (card.antonyms && card.antonyms.length > 0) {
+                backHtml += `<div class="detail-label">Trái nghĩa</div><div class="ant-list">${card.antonyms.map(a => `<span>${a}</span>`).join('')}</div>`;
+            }
+
+            const pct = isRandomMode ? Math.round(((randomIndex + 1) / total) * 100) : Math.round(((idx + 1) / total) * 100);
+
+            fcContainer.innerHTML = `
+                <div class="fc-wrapper" id="fcWrapper">
+                    <div class="fc-card" id="fcCard">
+                        <div class="front">${frontContent}</div>
+                        <div class="back">${backHtml}</div>
+                    </div>
+                    <div class="fc-swipe-indicator left">‹</div>
+                    <div class="fc-swipe-indicator right">›</div>
+                </div>
+                <div class="fc-nav">
+                    <button class="btn" id="fcPrev" ${(isRandomMode ? randomIndex === 0 : idx === 0) ? 'disabled' : ''}>◀ Trước</button>
+                    <span class="counter">${String(displayIdx).padStart(2, '0')} / ${total}</span>
+                    <button class="btn" id="fcNext" ${(isRandomMode ? randomIndex >= randomOrder.length - 1 : idx >= total - 1) ? 'disabled' : ''}>Sau →</button>
+                    <button class="btn" id="fcRandom">🎲</button>
+                    <button class="btn" id="fcReset">↺</button>
+                </div>
+                <div class="fc-progress">
+                    <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+                    <div class="label"><span>Tiến độ</span><span>${pct}%</span></div>
+                </div>
+            `;
+
+            // === EVENT LISTENERS ===
+            const cardEl = document.getElementById('fcCard');
+            if (cardEl) {
+                cardEl.addEventListener('click', function(e) {
+                    if (e.target.closest('button') || e.target.closest('.see-more-btn')) return;
+                    this.classList.toggle('flipped');
+                    isFlipped = this.classList.contains('flipped');
+                    if (isFlipped) {
+                        setTimeout(() => speakText(card.word), 60);
+                    }
+                });
+                if (isFlipped) cardEl.classList.add('flipped');
+                else cardEl.classList.remove('flipped');
+            }
+
+            const audioBtn = document.getElementById('fcAudioBtn');
+            if (audioBtn) {
+                audioBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    speakText(card.word);
+                });
+            }
+
+            // Favorite button
+            const favBtn = document.getElementById('favoriteBtn');
+            if (favBtn) {
+                favBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const word = this.dataset.word;
+                    if (word) {
+                        toggleFavorite(currentUnitKey, word);
+                        // Cập nhật trạng thái nút
+                        const isFavNow = isFavorite(currentUnitKey, word);
+                        this.textContent = isFavNow ? '⭐' : '☆';
+                        this.classList.toggle('active', isFavNow);
+                    }
+                });
+            }
+
+            document.getElementById('fcPrev')?.addEventListener('click', function() {
+                if (isRandomMode) {
+                    if (randomIndex > 0) { randomIndex--;
+                        isFlipped = false;
+                        renderFlashcard(); }
+                } else {
+                    if (idx > 0) { currentIndex = idx - 1;
+                        isFlipped = false;
+                        renderFlashcard(); }
+                }
+            });
+
+            document.getElementById('fcNext')?.addEventListener('click', function() {
+                if (isRandomMode) {
+                    if (randomIndex < randomOrder.length - 1) { randomIndex++;
+                        isFlipped = false;
+                        renderFlashcard(); }
+                } else {
+                    if (idx < total - 1) { currentIndex = idx + 1;
+                        isFlipped = false;
+                        renderFlashcard(); }
+                }
+            });
+
+            document.getElementById('fcRandom')?.addEventListener('click', function() {
+                if (total <= 1) return;
+                if (!isRandomMode) {
+                    const remaining = [];
+                    for (let i = idx + 1; i < total; i++) remaining.push(i);
+                    for (let i = remaining.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+                    }
+                    randomOrder = [idx, ...remaining];
+                    randomIndex = 0;
+                    isRandomMode = true;
+                } else {
+                    const currentIdx = randomOrder[randomIndex];
+                    const remaining = randomOrder.slice(randomIndex + 1);
+                    for (let i = remaining.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+                    }
+                    randomOrder = [currentIdx, ...remaining];
+                    randomIndex = 0;
+                }
+                isFlipped = false;
+                renderFlashcard();
+            });
+
+            document.getElementById('fcReset')?.addEventListener('click', function() {
+                const original = UNITS[currentUnitKey];
+                if (original) {
+                    let words = [...original.words];
+                    if (isFavoriteMode) {
+                        const favWords = (favorites[currentUnitKey] || []);
+                        words = words.filter(w => favWords.includes(w.word));
+                        if (words.length === 0) {
+                            showToast('Không có từ yêu thích');
+                            isFavoriteMode = false;
+                            words = [...original.words];
+                        }
+                    }
+                    currentList = words;
+                    if (isRandomMode) {
+                        randomOrder = Array.from({ length: currentList.length }, (_, i) => i);
+                        for (let i = randomOrder.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [randomOrder[i], randomOrder[j]] = [randomOrder[j], randomOrder[i]];
+                        }
+                        randomIndex = 0;
+                        currentIndex = randomOrder[0] || 0;
+                    } else {
+                        currentIndex = 0;
+                        randomOrder = [];
+                        randomIndex = 0;
+                    }
+                    isFlipped = false;
+                    renderFlashcard();
+                }
+            });
+
+            document.querySelectorAll('.see-more-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const collId = this.dataset.collId;
+                    const meaningEl = document.getElementById(collId);
+                    if (meaningEl) {
+                        meaningEl.classList.toggle('show');
+                    }
+                });
+            });
+
+            // === SWIPE ===
+            const wrapper = document.getElementById('fcWrapper');
+            if (wrapper) {
+                wrapper.addEventListener('touchstart', function(e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                    touchStartY = e.changedTouches[0].screenY;
+                    isSwiping = true;
+                    swipeAxis = null;
+                }, { passive: true });
+                wrapper.addEventListener('touchmove', function(e) {
+                    if (!isSwiping) return;
+                    const dx = e.changedTouches[0].screenX - touchStartX;
+                    const dy = e.changedTouches[0].screenY - touchStartY;
+                    if (swipeAxis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+                        swipeAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+                    }
+                    if (swipeAxis === 'x') e.preventDefault();
+                }, { passive: false });
+                wrapper.addEventListener('touchend', function(e) {
+                    if (!isSwiping) return;
+                    isSwiping = false;
+                    if (swipeAxis !== 'x') return;
+                    const diff = touchStartX - e.changedTouches[0].screenX;
+                    const threshold = 50;
+                    if (Math.abs(diff) > threshold) {
+                        if (diff > 0) {
+                            if (isRandomMode) {
+                                if (randomIndex < randomOrder.length - 1) { randomIndex++;
+                                    isFlipped = false;
+                                    renderFlashcard(); }
+                            } else {
+                                if (idx < total - 1) { currentIndex = idx + 1;
+                                    isFlipped = false;
+                                    renderFlashcard(); }
+                            }
+                        } else {
+                            if (isRandomMode) {
+                                if (randomIndex > 0) { randomIndex--;
+                                    isFlipped = false;
+                                    renderFlashcard(); }
+                            } else {
+                                if (idx > 0) { currentIndex = idx - 1;
+                                    isFlipped = false;
+                                    renderFlashcard(); }
+                            }
+                        }
+                    }
+                }, { passive: true });
+            }
+        }
+
+        // ================================================================
+        //  SETTINGS
+        // ================================================================
+        function openSettings() {
+            settingsModal.classList.add('active');
+            populateVoices();
+            if (selectedVoice && Array.from(voiceSelect.options).some(o => o.value === selectedVoice)) {
+                voiceSelect.value = selectedVoice;
+            }
+            speedRange.value = speechRate;
+            speedLabel.textContent = speechRate.toFixed(2) + 'x';
+        }
+
+        function closeSettings() { settingsModal.classList.remove('active'); }
+
+        // ================================================================
+        //  INIT
+        // ================================================================
+        function init() {
+            loadFavorites();
+            renderHome();
+            showPage('home');
+
+            backBtn.addEventListener('click', goBack);
+
+            fcSettingsBtn.addEventListener('click', openSettings);
+            settingsCancel.addEventListener('click', closeSettings);
+            settingsModal.addEventListener('click', function(e) { if (e.target === this) closeSettings(); });
+
+            speedRange.addEventListener('input', function() {
+                speechRate = parseFloat(this.value);
+                speedLabel.textContent = speechRate.toFixed(2) + 'x';
+            });
+            voiceSelect.addEventListener('change', function() { selectedVoice = this.value || null; });
+
+            modeOrder.addEventListener('click', function() { startFlashcard('order'); });
+            modeRandom.addEventListener('click', function() { startFlashcard('random'); });
+            modeFavorite.addEventListener('click', function() { startFlashcard('favorite'); });
+
+            if (typeof speechSynthesis !== 'undefined') {
+                setTimeout(() => { populateVoices(); }, 300);
+            }
+
+            console.log(`✅ Đã tải ${Object.keys(UNITS).length} unit, tổng số từ: ${Object.values(UNITS).reduce((acc, u) => acc + u.words.length, 0)}`);
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            init();
+        }
+    </script>
+</body>
+                      </html>
